@@ -1,0 +1,60 @@
+//
+//  _UnitValue.swift
+//  dotEquals
+//
+//  Created by Anders Munck on 18/02/2020.
+//  Copyright © 2020 Anders Munck. All rights reserved.
+//
+
+import SwiftUI
+
+struct _UnitValue: View {
+    @Binding var showPopover:Bool
+    @Binding var showTextfield:Bool
+    @Binding var inputValueString:String
+    var inputValueText:String
+    var selectedUnit:Unit
+    var acceptInput:Bool
+    
+    
+    var body: some View {
+                
+        HStack {
+            ZStack {
+                
+                Text("\(self.inputValueText)")
+                .frame(height: 32)
+                .frame(minWidth: 0, maxWidth: .infinity, alignment: .bottomTrailing)
+                .font(.title)
+                .opacity(self.showTextfield ? 0.0 : 1.0 )
+                
+                if showTextfield {
+                    __InputTextfield(
+                        showTextfield: self.$showTextfield,
+                        inputValueString: self.$inputValueString
+                    )
+                }
+            }
+            Text("\(self.selectedUnit.symbol)")
+        }
+        .padding()
+        .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: 32)
+        .background(Color.dotBackgroundFocus)
+        .onTapGesture {
+            if self.acceptInput {
+                self.showTextfield = true }
+            else {
+                self.showPopover.toggle() }
+        }
+        
+        
+    }
+}
+
+/*struct InputValueTextfield_Previews: PreviewProvider {
+    @Binding var showTextfield:Bool
+    
+    static var previews: some View {
+        InputValueTextfield()
+    }
+}*/

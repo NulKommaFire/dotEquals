@@ -1,0 +1,138 @@
+[
+ {
+   "id": 1,
+   "type": "dimension",
+   "name": "Acceleration"
+ },
+ {
+   "id": 2,
+   "type": "dimension",
+   "name": "Angle"
+ },
+ {
+   "id": 3,
+   "type": "dimension",
+   "name": "Area"
+ },
+ {
+   "id": 4,
+   "type": "dimension",
+   "name": "Charge"
+ },
+ {
+   "id": 5,
+   "type": "dimension",
+   "name": "Concentration"
+ },
+ {
+   "id": 6,
+   "type": "dimension",
+   "name": "Current"
+ },
+ {
+   "id": 7,
+   "type": "dimension",
+   "name": "Difference"
+ },
+ {
+   "id": 8,
+   "type": "dimension",
+   "name": "Duration"
+ },
+ {
+   "id": 9,
+   "type": "dimension",
+   "name": "Energy"
+ },
+ {
+   "id": 10,
+   "type": "dimension",
+   "name": "Force"
+ },
+ {
+   "id": 11,
+   "type": "dimension",
+   "name": "Frequency"
+ },
+ {
+   "id": 12,
+   "type": "dimension",
+   "name": "Fuel Efficiency"
+ },
+ {
+   "id": 13,
+   "type": "dimension",
+   "name": "Length"
+ },
+ {
+   "id": 14,
+   "type": "dimension",
+   "name": "Mass"
+ },
+ {
+   "id": 15,
+   "type": "dimension",
+   "name": "Power"
+ },
+ {
+   "id": 16,
+   "type": "dimension",
+   "name": "Pressure"
+ },
+ {
+   "id": 17,
+   "type": "dimension",
+   "name": "Resistance"
+ },
+ {
+   "id": 18,
+   "type": "dimension",
+   "name": "Shoe size"
+ },
+ {
+   "id": 19,
+   "type": "dimension",
+   "name": "Speed"
+ },
+ {
+   "id": 20,
+   "type": "dimension",
+   "name": "Temperature"
+ },
+ {
+   "id": 21,
+   "type": "dimension",
+   "name": "Volume"
+ },
+ {
+   "id": 22,
+   "type": "activity",
+   "name": "Flying"
+ },
+ {
+   "id": 23,
+   "type": "activity",
+   "name": "Sailing"
+ },
+ {
+   "id": 24,
+   "type": "activity",
+   "name": "Space Travel"
+ },
+ {
+   "id": 25,
+   "type": "activity",
+   "name": "Cooking"
+ },
+ {
+   "id": 26,
+   "type": "activity",
+   "name": "Farming"
+ },
+ {
+   "id": 27,
+   "type": "activity",
+   "name": "Carpentry"
+ }
+]
+

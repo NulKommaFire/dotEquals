@@ -24,6 +24,29 @@
 		5C82D6DD23FBD8E600F76A7D /* NotificationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D6DC23FBD8E600F76A7D /* NotificationView.swift */; };
 		5C82D6DF23FBD8E700F76A7D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5C82D6DE23FBD8E700F76A7D /* Assets.xcassets */; };
 		5C82D6E223FBD8E700F76A7D /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5C82D6E123FBD8E700F76A7D /* Preview Assets.xcassets */; };
+		5C82D6FB23FBDB3300F76A7D /* categoryData.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C82D6FA23FBDB3300F76A7D /* categoryData.json */; };
+		5C82D6FD23FBDB7700F76A7D /* unitData.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C82D6FC23FBDB7700F76A7D /* unitData.json */; };
+		5C82D6FF23FBDB9100F76A7D /* DataImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D6FE23FBDB9100F76A7D /* DataImport.swift */; };
+		5C82D70123FBDCE000F76A7D /* Color.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D70023FBDCE000F76A7D /* Color.swift */; };
+		5C82D70323FBDD2B00F76A7D /* Categories.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D70223FBDD2B00F76A7D /* Categories.swift */; };
+		5C82D70523FBDD5200F76A7D /* Menu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D70423FBDD5200F76A7D /* Menu.swift */; };
+		5C82D70723FBDD5C00F76A7D /* Units.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D70623FBDD5C00F76A7D /* Units.swift */; };
+		5C82D70923FBDDD000F76A7D /* ConversionFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D70823FBDDD000F76A7D /* ConversionFactory.swift */; };
+		5C82D70B23FBDE0B00F76A7D /* GestureInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D70A23FBDE0B00F76A7D /* GestureInput.swift */; };
+		5C82D70D23FBDE2A00F76A7D /* DismissKeyboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D70C23FBDE2A00F76A7D /* DismissKeyboard.swift */; };
+		5C82D70F23FBDE4600F76A7D /* Introspection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D70E23FBDE4600F76A7D /* Introspection.swift */; };
+		5C82D71123FBDE8700F76A7D /* __InputTextfield.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D71023FBDE8700F76A7D /* __InputTextfield.swift */; };
+		5C82D71323FBDE9A00F76A7D /* _CategoryPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D71223FBDE9A00F76A7D /* _CategoryPicker.swift */; };
+		5C82D71523FBDEB300F76A7D /* _CenterArrows.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D71423FBDEB300F76A7D /* _CenterArrows.swift */; };
+		5C82D71723FBDEC300F76A7D /* _CenterDot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D71623FBDEC300F76A7D /* _CenterDot.swift */; };
+		5C82D71923FBDEDD00F76A7D /* _unitPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D71823FBDEDD00F76A7D /* _unitPicker.swift */; };
+		5C82D71B23FBDEEB00F76A7D /* _UnitValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D71A23FBDEEB00F76A7D /* _UnitValue.swift */; };
+		5C82D71D23FBDEF900F76A7D /* BackgroundColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D71C23FBDEF900F76A7D /* BackgroundColor.swift */; };
+		5C82D71F23FBDF0900F76A7D /* MagnifyingGlass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D71E23FBDF0900F76A7D /* MagnifyingGlass.swift */; };
+		5C82D72123FBDF1900F76A7D /* SearchSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D72023FBDF1900F76A7D /* SearchSheet.swift */; };
+		5C82D72323FBDF2500F76A7D /* MenuButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D72223FBDF2500F76A7D /* MenuButton.swift */; };
+		5C82D72523FBDF3800F76A7D /* Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D72423FBDF3800F76A7D /* Home.swift */; };
+		5C82D72723FBDF4300F76A7D /* ConversionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D72623FBDF4300F76A7D /* ConversionView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -91,6 +114,29 @@
 		5C82D6E123FBD8E700F76A7D /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		5C82D6E323FBD8E700F76A7D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		5C82D6E423FBD8E700F76A7D /* PushNotificationPayload.apns */ = {isa = PBXFileReference; lastKnownFileType = text; path = PushNotificationPayload.apns; sourceTree = "<group>"; };
+		5C82D6FA23FBDB3300F76A7D /* categoryData.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = categoryData.json; sourceTree = "<group>"; };
+		5C82D6FC23FBDB7700F76A7D /* unitData.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = unitData.json; sourceTree = "<group>"; };
+		5C82D6FE23FBDB9100F76A7D /* DataImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataImport.swift; sourceTree = "<group>"; };
+		5C82D70023FBDCE000F76A7D /* Color.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Color.swift; sourceTree = "<group>"; };
+		5C82D70223FBDD2B00F76A7D /* Categories.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Categories.swift; sourceTree = "<group>"; };
+		5C82D70423FBDD5200F76A7D /* Menu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Menu.swift; sourceTree = "<group>"; };
+		5C82D70623FBDD5C00F76A7D /* Units.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Units.swift; sourceTree = "<group>"; };
+		5C82D70823FBDDD000F76A7D /* ConversionFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversionFactory.swift; sourceTree = "<group>"; };
+		5C82D70A23FBDE0B00F76A7D /* GestureInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GestureInput.swift; sourceTree = "<group>"; };
+		5C82D70C23FBDE2A00F76A7D /* DismissKeyboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DismissKeyboard.swift; sourceTree = "<group>"; };
+		5C82D70E23FBDE4600F76A7D /* Introspection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Introspection.swift; sourceTree = "<group>"; };
+		5C82D71023FBDE8700F76A7D /* __InputTextfield.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = __InputTextfield.swift; sourceTree = "<group>"; };
+		5C82D71223FBDE9A00F76A7D /* _CategoryPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = _CategoryPicker.swift; sourceTree = "<group>"; };
+		5C82D71423FBDEB300F76A7D /* _CenterArrows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = _CenterArrows.swift; sourceTree = "<group>"; };
+		5C82D71623FBDEC300F76A7D /* _CenterDot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = _CenterDot.swift; sourceTree = "<group>"; };
+		5C82D71823FBDEDD00F76A7D /* _unitPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = _unitPicker.swift; sourceTree = "<group>"; };
+		5C82D71A23FBDEEB00F76A7D /* _UnitValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = _UnitValue.swift; sourceTree = "<group>"; };
+		5C82D71C23FBDEF900F76A7D /* BackgroundColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundColor.swift; sourceTree = "<group>"; };
+		5C82D71E23FBDF0900F76A7D /* MagnifyingGlass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagnifyingGlass.swift; sourceTree = "<group>"; };
+		5C82D72023FBDF1900F76A7D /* SearchSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchSheet.swift; sourceTree = "<group>"; };
+		5C82D72223FBDF2500F76A7D /* MenuButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuButton.swift; sourceTree = "<group>"; };
+		5C82D72423FBDF3800F76A7D /* Home.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Home.swift; sourceTree = "<group>"; };
+		5C82D72623FBDF4300F76A7D /* ConversionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversionView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -134,6 +180,14 @@
 		5C82D6AE23FBD8E000F76A7D /* dotEquals */ = {
 			isa = PBXGroup;
 			children = (
+				5C82D72423FBDF3800F76A7D /* Home.swift */,
+				5C82D72623FBDF4300F76A7D /* ConversionView.swift */,
+				5C82D6F723FBDAB200F76A7D /* Views */,
+				5C82D6F623FBDAA500F76A7D /* Modifiers */,
+				5C82D6F423FBDA9400F76A7D /* Factory */,
+				5C82D6F323FBDA8B00F76A7D /* Extensions */,
+				5C82D6F523FBDA9D00F76A7D /* Model */,
+				5C82D6F223FBDA7E00F76A7D /* Data */,
 				5C82D6AF23FBD8E000F76A7D /* AppDelegate.swift */,
 				5C82D6B123FBD8E000F76A7D /* SceneDelegate.swift */,
 				5C82D6B323FBD8E000F76A7D /* ContentView.swift */,
@@ -185,6 +239,69 @@
 				5C82D6E123FBD8E700F76A7D /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		5C82D6F223FBDA7E00F76A7D /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				5C82D6FA23FBDB3300F76A7D /* categoryData.json */,
+				5C82D6FC23FBDB7700F76A7D /* unitData.json */,
+				5C82D6FE23FBDB9100F76A7D /* DataImport.swift */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		5C82D6F323FBDA8B00F76A7D /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				5C82D70023FBDCE000F76A7D /* Color.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		5C82D6F423FBDA9400F76A7D /* Factory */ = {
+			isa = PBXGroup;
+			children = (
+				5C82D70823FBDDD000F76A7D /* ConversionFactory.swift */,
+			);
+			path = Factory;
+			sourceTree = "<group>";
+		};
+		5C82D6F523FBDA9D00F76A7D /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				5C82D70223FBDD2B00F76A7D /* Categories.swift */,
+				5C82D70423FBDD5200F76A7D /* Menu.swift */,
+				5C82D70623FBDD5C00F76A7D /* Units.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		5C82D6F623FBDAA500F76A7D /* Modifiers */ = {
+			isa = PBXGroup;
+			children = (
+				5C82D70A23FBDE0B00F76A7D /* GestureInput.swift */,
+				5C82D70C23FBDE2A00F76A7D /* DismissKeyboard.swift */,
+				5C82D70E23FBDE4600F76A7D /* Introspection.swift */,
+			);
+			path = Modifiers;
+			sourceTree = "<group>";
+		};
+		5C82D6F723FBDAB200F76A7D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				5C82D71023FBDE8700F76A7D /* __InputTextfield.swift */,
+				5C82D71223FBDE9A00F76A7D /* _CategoryPicker.swift */,
+				5C82D71423FBDEB300F76A7D /* _CenterArrows.swift */,
+				5C82D71623FBDEC300F76A7D /* _CenterDot.swift */,
+				5C82D71823FBDEDD00F76A7D /* _unitPicker.swift */,
+				5C82D71A23FBDEEB00F76A7D /* _UnitValue.swift */,
+				5C82D71C23FBDEF900F76A7D /* BackgroundColor.swift */,
+				5C82D71E23FBDF0900F76A7D /* MagnifyingGlass.swift */,
+				5C82D72023FBDF1900F76A7D /* SearchSheet.swift */,
+				5C82D72223FBDF2500F76A7D /* MenuButton.swift */,
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -289,7 +406,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5C82D6FD23FBDB7700F76A7D /* unitData.json in Resources */,
 				5C82D6BC23FBD8E500F76A7D /* LaunchScreen.storyboard in Resources */,
+				5C82D6FB23FBDB3300F76A7D /* categoryData.json in Resources */,
 				5C82D6B923FBD8E500F76A7D /* Preview Assets.xcassets in Resources */,
 				5C82D6B623FBD8E500F76A7D /* Assets.xcassets in Resources */,
 			);
@@ -320,9 +439,30 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5C82D72723FBDF4300F76A7D /* ConversionView.swift in Sources */,
+				5C82D71123FBDE8700F76A7D /* __InputTextfield.swift in Sources */,
+				5C82D70B23FBDE0B00F76A7D /* GestureInput.swift in Sources */,
+				5C82D71723FBDEC300F76A7D /* _CenterDot.swift in Sources */,
+				5C82D71F23FBDF0900F76A7D /* MagnifyingGlass.swift in Sources */,
+				5C82D6FF23FBDB9100F76A7D /* DataImport.swift in Sources */,
+				5C82D70723FBDD5C00F76A7D /* Units.swift in Sources */,
+				5C82D72323FBDF2500F76A7D /* MenuButton.swift in Sources */,
+				5C82D71B23FBDEEB00F76A7D /* _UnitValue.swift in Sources */,
 				5C82D6B023FBD8E000F76A7D /* AppDelegate.swift in Sources */,
+				5C82D70523FBDD5200F76A7D /* Menu.swift in Sources */,
 				5C82D6B223FBD8E000F76A7D /* SceneDelegate.swift in Sources */,
+				5C82D70D23FBDE2A00F76A7D /* DismissKeyboard.swift in Sources */,
+				5C82D70123FBDCE000F76A7D /* Color.swift in Sources */,
+				5C82D72523FBDF3800F76A7D /* Home.swift in Sources */,
+				5C82D71D23FBDEF900F76A7D /* BackgroundColor.swift in Sources */,
 				5C82D6B423FBD8E000F76A7D /* ContentView.swift in Sources */,
+				5C82D70923FBDDD000F76A7D /* ConversionFactory.swift in Sources */,
+				5C82D71923FBDEDD00F76A7D /* _unitPicker.swift in Sources */,
+				5C82D71323FBDE9A00F76A7D /* _CategoryPicker.swift in Sources */,
+				5C82D72123FBDF1900F76A7D /* SearchSheet.swift in Sources */,
+				5C82D70323FBDD2B00F76A7D /* Categories.swift in Sources */,
+				5C82D71523FBDEB300F76A7D /* _CenterArrows.swift in Sources */,
+				5C82D70F23FBDE4600F76A7D /* Introspection.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
