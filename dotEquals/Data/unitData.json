@@ -15,7 +15,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 2,
@@ -33,7 +34,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 3,
@@ -51,7 +53,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 4,
@@ -69,7 +72,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 5,
@@ -87,7 +91,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 6,
@@ -105,7 +110,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 7,
@@ -123,7 +129,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 8,
@@ -141,7 +148,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 9,
@@ -159,7 +167,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 10,
@@ -177,7 +186,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 11,
@@ -195,7 +205,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 12,
@@ -213,7 +224,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 13,
@@ -231,7 +243,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 14,
@@ -249,7 +262,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 15,
@@ -267,7 +281,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 16,
@@ -285,7 +300,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 17,
@@ -303,7 +319,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 18,
@@ -321,7 +338,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 19,
@@ -339,7 +357,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 20,
@@ -357,7 +376,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 21,
@@ -375,7 +395,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 22,
@@ -393,7 +414,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 23,
@@ -411,7 +433,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 24,
@@ -429,7 +452,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 25,
@@ -447,7 +471,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 26,
@@ -465,7 +490,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 27,
@@ -483,7 +509,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 28,
@@ -501,7 +528,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 29,
@@ -519,7 +547,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 30,
@@ -537,7 +566,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 31,
@@ -555,7 +585,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 32,
@@ -573,7 +604,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 33,
@@ -591,7 +623,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 34,
@@ -609,7 +642,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 35,
@@ -627,7 +661,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 36,
@@ -645,7 +680,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 37,
@@ -663,7 +699,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 38,
@@ -681,7 +718,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 39,
@@ -699,7 +737,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 40,
@@ -717,7 +756,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 41,
@@ -735,7 +775,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 42,
@@ -753,7 +794,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 43,
@@ -771,7 +813,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 44,
@@ -789,7 +832,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 45,
@@ -807,7 +851,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 46,
@@ -825,7 +870,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 47,
@@ -843,7 +889,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 48,
@@ -861,7 +908,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 49,
@@ -879,7 +927,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 50,
@@ -897,7 +946,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 51,
@@ -915,7 +965,8 @@
    "offset": 255.3722222,
    "inputMinimum": -459.67,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Temperature"
  },
  {
    "id": 52,
@@ -933,7 +984,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Temperature"
  },
  {
    "id": 53,
@@ -949,9 +1001,10 @@
    "AppleNative": true,
    "factor": 1,
    "offset": 273.15,
-   "inputMinimum": 0,
+   "inputMinimum": -273.15,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Temperature"
  },
  {
    "id": 54,
@@ -969,7 +1022,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Temperature"
  },
  {
    "id": 55,
@@ -987,7 +1041,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 56,
@@ -1005,7 +1060,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 57,
@@ -1023,7 +1079,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 58,
@@ -1041,7 +1098,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 59,
@@ -1059,7 +1117,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 60,
@@ -1077,7 +1136,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 61,
@@ -1095,7 +1155,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 62,
@@ -1113,7 +1174,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 63,
@@ -1131,7 +1193,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 64,
@@ -1149,7 +1212,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 65,
@@ -1167,7 +1231,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 66,
@@ -1185,7 +1250,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 67,
@@ -1203,7 +1269,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 68,
@@ -1221,7 +1288,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 69,
@@ -1239,7 +1307,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 70,
@@ -1257,7 +1326,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 71,
@@ -1275,7 +1345,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 72,
@@ -1293,7 +1364,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 73,
@@ -1311,7 +1383,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 74,
@@ -1329,7 +1402,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 75,
@@ -1347,7 +1421,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 76,
@@ -1365,7 +1440,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 77,
@@ -1383,7 +1459,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 78,
@@ -1401,7 +1478,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 79,
@@ -1419,7 +1497,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 80,
@@ -1437,7 +1516,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 81,
@@ -1455,7 +1535,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 82,
@@ -1473,7 +1554,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 83,
@@ -1491,7 +1573,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 84,
@@ -1509,7 +1592,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 85,
@@ -1527,7 +1611,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 86,
@@ -1545,7 +1630,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 87,
@@ -1563,7 +1649,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 88,
@@ -1581,7 +1668,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 89,
@@ -1599,7 +1687,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 90,
@@ -1617,7 +1706,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 91,
@@ -1635,7 +1725,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 92,
@@ -1653,7 +1744,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 93,
@@ -1671,7 +1763,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 94,
@@ -1689,7 +1782,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 95,
@@ -1707,7 +1801,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 96,
@@ -1725,7 +1820,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 97,
@@ -1743,7 +1839,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 98,
@@ -1761,7 +1858,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 99,
@@ -1779,7 +1877,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 100,
@@ -1797,7 +1896,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 101,
@@ -1815,7 +1915,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 102,
@@ -1833,7 +1934,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 103,
@@ -1851,7 +1953,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 104,
@@ -1869,7 +1972,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 105,
@@ -1887,7 +1991,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 106,
@@ -1905,7 +2010,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 107,
@@ -1923,7 +2029,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 108,
@@ -1941,7 +2048,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 109,
@@ -1959,7 +2067,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 110,
@@ -1977,7 +2086,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 111,
@@ -1995,7 +2105,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 112,
@@ -2013,7 +2124,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 113,
@@ -2031,7 +2143,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 114,
@@ -2049,7 +2162,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 115,
@@ -2067,7 +2181,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 116,
@@ -2085,7 +2200,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 117,
@@ -2103,7 +2219,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 118,
@@ -2121,7 +2238,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 119,
@@ -2139,7 +2257,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 120,
@@ -2157,7 +2276,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 121,
@@ -2175,7 +2295,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 122,
@@ -2193,7 +2314,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 123,
@@ -2211,7 +2333,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 124,
@@ -2229,7 +2352,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 125,
@@ -2247,7 +2371,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 126,
@@ -2265,7 +2390,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 127,
@@ -2283,7 +2409,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 128,
@@ -2301,7 +2428,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 129,
@@ -2319,7 +2447,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 130,
@@ -2337,7 +2466,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 131,
@@ -2355,7 +2485,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 132,
@@ -2373,7 +2504,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 133,
@@ -2391,7 +2523,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 134,
@@ -2409,7 +2542,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 135,
@@ -2427,7 +2561,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 136,
@@ -2445,7 +2580,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 137,
@@ -2463,7 +2599,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 138,
@@ -2481,7 +2618,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 139,
@@ -2499,7 +2637,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 140,
@@ -2517,7 +2656,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 141,
@@ -2535,7 +2675,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 142,
@@ -2553,7 +2694,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 143,
@@ -2571,7 +2713,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 144,
@@ -2589,7 +2732,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 145,
@@ -2607,7 +2751,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 146,
@@ -2625,7 +2770,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 147,
@@ -2643,7 +2789,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 148,
@@ -2661,7 +2808,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 149,
@@ -2679,7 +2827,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 150,
@@ -2697,7 +2846,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 151,
@@ -2715,7 +2865,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 152,
@@ -2733,7 +2884,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 153,
@@ -2751,7 +2903,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.25,
-   "inputView": "Fraction"
+   "inputView": "Fraction",
+   "conversionType": "Linear"
  },
  {
    "id": 154,
@@ -2769,7 +2922,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.25,
-   "inputView": "Fraction"
+   "inputView": "Fraction",
+   "conversionType": "Linear"
  },
  {
    "id": 155,
@@ -2787,7 +2941,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 156,
@@ -2805,7 +2960,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.25,
-   "inputView": "Fraction"
+   "inputView": "Fraction",
+   "conversionType": "Linear"
  },
  {
    "id": 157,
@@ -2823,7 +2979,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 158,
@@ -2841,7 +2998,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.25,
-   "inputView": "Fraction"
+   "inputView": "Fraction",
+   "conversionType": "Linear"
  },
  {
    "id": 159,
@@ -2859,7 +3017,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 160,
@@ -2877,7 +3036,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 161,
@@ -2895,7 +3055,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 162,
@@ -2913,7 +3074,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.25,
-   "inputView": "Fraction"
+   "inputView": "Fraction",
+   "conversionType": "Linear"
  },
  {
    "id": 163,
@@ -2931,7 +3093,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.25,
-   "inputView": "Fraction"
+   "inputView": "Fraction",
+   "conversionType": "Linear"
  },
  {
    "id": 164,
@@ -2949,7 +3112,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 165,
@@ -2967,7 +3131,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 166,
@@ -2985,7 +3150,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 167,
@@ -3003,7 +3169,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 168,
@@ -3021,7 +3188,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 169,
@@ -3039,7 +3207,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 170,
@@ -3057,7 +3226,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 171,
@@ -3075,7 +3245,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 172,
@@ -3093,7 +3264,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 173,
@@ -3111,7 +3283,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 174,
@@ -3129,7 +3302,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 175,
@@ -3147,7 +3321,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 176,
@@ -3165,7 +3340,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 177,
@@ -3183,7 +3359,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 178,
@@ -3201,7 +3378,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 179,
@@ -3219,7 +3397,8 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
+   "inputView": "Double",
+   "conversionType": "Linear"
  },
  {
    "id": 180,
@@ -3237,259 +3416,7 @@
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
-   "inputView": "Double"
- },
- {
-   "id": 181,
-   "category": "Clothes",
-   "dimension": "Shoe size",
-   "name": "CM",
-   "symbol": "cm",
-   "baseunit": true,
-   "system": "",
-   "activity": "Shopping",
-   "AppleMethod": "",
-   "AppleDimension": "",
-   "AppleNative": false,
-   "factor": 1,
-   "offset": 0,
-   "inputMinimum": 0,
-   "inputStep": 0.1,
-   "inputView": "Array"
- },
- {
-   "id": 182,
-   "category": "Clothes",
-   "dimension": "Shoe size",
-   "name": "Inches",
-   "symbol": "in",
-   "baseunit": false,
-   "system": "",
-   "activity": "Shopping",
-   "AppleMethod": "",
-   "AppleDimension": "",
-   "AppleNative": false,
-   "factor": 1,
-   "offset": 0,
-   "inputMinimum": 0,
-   "inputStep": 0.1,
-   "inputView": "Array"
- },
- {
-   "id": 183,
-   "category": "Clothes",
-   "dimension": "Shoe size",
-   "name": "Men US",
-   "symbol": "M US",
-   "baseunit": false,
-   "system": "",
-   "activity": "Shopping",
-   "AppleMethod": "",
-   "AppleDimension": "",
-   "AppleNative": false,
-   "factor": 1,
-   "offset": 0,
-   "inputMinimum": 0,
-   "inputStep": 0.1,
-   "inputView": "Array"
- },
- {
-   "id": 184,
-   "category": "Clothes",
-   "dimension": "Shoe size",
-   "name": "Women US",
-   "symbol": "W US",
-   "baseunit": false,
-   "system": "",
-   "activity": "Shopping",
-   "AppleMethod": "",
-   "AppleDimension": "",
-   "AppleNative": false,
-   "factor": 1,
-   "offset": 0,
-   "inputMinimum": 0,
-   "inputStep": 0.1,
-   "inputView": "Array"
- },
- {
-   "id": 185,
-   "category": "Clothes",
-   "dimension": "Shoe size",
-   "name": "Children US",
-   "symbol": "C US",
-   "baseunit": false,
-   "system": "",
-   "activity": "Shopping",
-   "AppleMethod": "",
-   "AppleDimension": "",
-   "AppleNative": false,
-   "factor": 1,
-   "offset": 0,
-   "inputMinimum": 0,
-   "inputStep": 0.1,
-   "inputView": "Array"
- },
- {
-   "id": 186,
-   "category": "Clothes",
-   "dimension": "Shoe size",
-   "name": "Men UK",
-   "symbol": "M UK",
-   "baseunit": false,
-   "system": "",
-   "activity": "Shopping",
-   "AppleMethod": "",
-   "AppleDimension": "",
-   "AppleNative": false,
-   "factor": 1,
-   "offset": 0,
-   "inputMinimum": 0,
-   "inputStep": 0.1,
-   "inputView": "Array"
- },
- {
-   "id": 187,
-   "category": "Clothes",
-   "dimension": "Shoe size",
-   "name": "Women UK",
-   "symbol": "W UK",
-   "baseunit": false,
-   "system": "",
-   "activity": "Shopping",
-   "AppleMethod": "",
-   "AppleDimension": "",
-   "AppleNative": false,
-   "factor": 1,
-   "offset": 0,
-   "inputMinimum": 0,
-   "inputStep": 0.1,
-   "inputView": "Array"
- },
- {
-   "id": 188,
-   "category": "Clothes",
-   "dimension": "Shoe size",
-   "name": "Children UK",
-   "symbol": "C UK",
-   "baseunit": false,
-   "system": "",
-   "activity": "Shopping",
-   "AppleMethod": "",
-   "AppleDimension": "",
-   "AppleNative": false,
-   "factor": 1,
-   "offset": 0,
-   "inputMinimum": 0,
-   "inputStep": 0.1,
-   "inputView": "Array"
- },
- {
-   "id": 189,
-   "category": "Clothes",
-   "dimension": "Shoe size",
-   "name": "Men EU",
-   "symbol": "M EU",
-   "baseunit": false,
-   "system": "",
-   "activity": "Shopping",
-   "AppleMethod": "",
-   "AppleDimension": "",
-   "AppleNative": false,
-   "factor": 1,
-   "offset": 0,
-   "inputMinimum": 0,
-   "inputStep": 0.1,
-   "inputView": "Array"
- },
- {
-   "id": 190,
-   "category": "Clothes",
-   "dimension": "Shoe size",
-   "name": "Women EU",
-   "symbol": "W EU",
-   "baseunit": false,
-   "system": "",
-   "activity": "Shopping",
-   "AppleMethod": "",
-   "AppleDimension": "",
-   "AppleNative": false,
-   "factor": 1,
-   "offset": 0,
-   "inputMinimum": 0,
-   "inputStep": 0.1,
-   "inputView": "Array"
- },
- {
-   "id": 191,
-   "category": "Clothes",
-   "dimension": "Shoe size",
-   "name": "Children EU",
-   "symbol": "C EU",
-   "baseunit": false,
-   "system": "",
-   "activity": "Shopping",
-   "AppleMethod": "",
-   "AppleDimension": "",
-   "AppleNative": false,
-   "factor": 1,
-   "offset": 0,
-   "inputMinimum": 0,
-   "inputStep": 0.1,
-   "inputView": "Array"
- },
- {
-   "id": 192,
-   "category": "Clothes",
-   "dimension": "Shoe size",
-   "name": "Men AU",
-   "symbol": "M AU",
-   "baseunit": false,
-   "system": "",
-   "activity": "Shopping",
-   "AppleMethod": "",
-   "AppleDimension": "",
-   "AppleNative": false,
-   "factor": 1,
-   "offset": 0,
-   "inputMinimum": 0,
-   "inputStep": 0.1,
-   "inputView": "Array"
- },
- {
-   "id": 193,
-   "category": "Clothes",
-   "dimension": "Shoe size",
-   "name": "Women AU",
-   "symbol": "W AU",
-   "baseunit": false,
-   "system": "",
-   "activity": "Shopping",
-   "AppleMethod": "",
-   "AppleDimension": "",
-   "AppleNative": false,
-   "factor": 1,
-   "offset": 0,
-   "inputMinimum": 0,
-   "inputStep": 0.1,
-   "inputView": "Array"
- },
- {
-   "id": 194,
-   "category": "Clothes",
-   "dimension": "Shoe size",
-   "name": "Children AU",
-   "symbol": "C AU",
-   "baseunit": false,
-   "system": "",
-   "activity": "Shopping",
-   "AppleMethod": "",
-   "AppleDimension": "",
-   "AppleNative": false,
-   "factor": 1,
-   "offset": 0,
-   "inputMinimum": 0,
-   "inputStep": 0.1,
-   "inputView": "Array"
+   "inputView": "Double",
+   "conversionType": "Linear"
  }
 ]
-

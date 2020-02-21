@@ -29,6 +29,7 @@ struct Unit: Hashable, Codable, Identifiable {
     var inputMinimum: Double
     var inputStep: Double
     var inputView: String
+    var conversionType: String
     
     /*enum System: String, CaseIterable, Codable, Hashable {
         case metric = "Metric"

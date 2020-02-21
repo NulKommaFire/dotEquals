@@ -40,7 +40,7 @@ class IOSViewController: ObservableObject {
     @Published var selectedInputUnit:Unit = Units.units[0]
     @Published var selectedOutputUnit:Unit = Units.units[0]
     
-    // Input value input
+    // inputValue input
     @Published var inputValue:Double = 1 { didSet { if inputValue < selectedInputUnit.inputMinimum { inputValue = selectedInputUnit.inputMinimum } } }
     @Published var inputValueDelta:Int = 0 // Value increasing or decreasing. Used for Arrow animation.
     
@@ -191,9 +191,12 @@ class IOSViewController: ObservableObject {
         // Save selection for next time app opens
         UserDefaults.standard.set(selectedInputUnitID, forKey: "savedInputUnitID")
         
-        // Update selectedUnit
+        // Update inputUnit
         selectedInputUnit = findUnitFromID(selectedInputUnitID)
         print("- selectedInputUnit = \(selectedInputUnit.name) (\(selectedInputUnitIndex) of [0-\(inputUnits.count-1)], count = \(inputUnits.count))")
+        
+        // Update inputvalue if it is below inputUnit minimum
+        if inputValue < selectedInputUnit.inputMinimum { inputValueString = String(selectedInputUnit.inputMinimum) }
         
         // Show InputValueTextfield again
         showInputValue = true

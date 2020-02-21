@@ -17,12 +17,19 @@ struct ContentView: View {
         VStack {
             //Logo().frame(width: 15, height: 10)
             List {
+                
                 ForEach(controller.activityList) { activity in
                     NavigationLink(destination: ActivityDetail(controller: self.controller, activity: activity)) {
                         ActivityRow(activity: activity)
                             //.onTapGesture { self.controller.selectedActivity = activity }
                     }
                     
+                }
+                
+                NavigationLink(destination: Help()) {
+                    HStack {
+                        Text("Help")
+                    }.frame(minWidth: 0, maxWidth: .infinity)
                 }
             }
         }

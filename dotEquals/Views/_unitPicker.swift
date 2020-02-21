@@ -19,7 +19,7 @@ struct _unitPicker: View {
     var body: some View {
         
         Picker(selection: self.$selectedUnitIndex, label: Text("Select Unit")) {
-            ForEach(0 ..< self.unitList.count) { index in
+            ForEach(0 ..< self.unitList.count, id: \.self) { index in
                 HStack(spacing: 2) {
                     //if !self.alignRight { Spacer() }
                     Text("\(self.unitList[index].name)")

@@ -85,11 +85,6 @@
    "name": "Resistance"
  },
  {
-   "id": 18,
-   "type": "dimension",
-   "name": "Shoe size"
- },
- {
    "id": 19,
    "type": "dimension",
    "name": "Speed"

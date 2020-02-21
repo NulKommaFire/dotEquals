@@ -63,6 +63,7 @@
 		5C82D74523FEA83800F76A7D /* ActivityRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D74423FEA83800F76A7D /* ActivityRow.swift */; };
 		5C82D74823FEAA2A00F76A7D /* dotWatchButtontyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D74723FEAA2A00F76A7D /* dotWatchButtontyle.swift */; };
 		5C82D74B23FEAC2000F76A7D /* Logo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D74923FEAC2000F76A7D /* Logo.swift */; };
+		5C82D7502400035600F76A7D /* Help.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D74F2400035600F76A7D /* Help.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -160,6 +161,7 @@
 		5C82D74423FEA83800F76A7D /* ActivityRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityRow.swift; sourceTree = "<group>"; };
 		5C82D74723FEAA2A00F76A7D /* dotWatchButtontyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = dotWatchButtontyle.swift; sourceTree = "<group>"; };
 		5C82D74923FEAC2000F76A7D /* Logo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logo.swift; sourceTree = "<group>"; };
+		5C82D74F2400035600F76A7D /* Help.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Help.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -338,6 +340,7 @@
 				5C82D74023FE73C400F76A7D /* UnitRow.swift */,
 				5C82D74423FEA83800F76A7D /* ActivityRow.swift */,
 				5C82D74223FE783400F76A7D /* ActivityDetail.swift */,
+				5C82D74F2400035600F76A7D /* Help.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -530,6 +533,7 @@
 			files = (
 				5C82D74123FE73C400F76A7D /* UnitRow.swift in Sources */,
 				5C82D73423FC4DAE00F76A7D /* Units.swift in Sources */,
+				5C82D7502400035600F76A7D /* Help.swift in Sources */,
 				5C82D6D723FBD8E600F76A7D /* HostingController.swift in Sources */,
 				5C82D72A23FBF4E300F76A7D /* convertUnit.swift in Sources */,
 				5C82D6D523FBD8E600F76A7D /* ContentView.swift in Sources */,

@@ -41,7 +41,7 @@ class WatchViewController: ObservableObject {
         let uniqueDimensions = Set(unitDimensions)
         var sortedDimensions:[String] = Array(uniqueDimensions)
         sortedDimensions.sort { $0 < $1 }
-        print(sortedDimensions.count)
+        
         return sortedDimensions
     }
     
