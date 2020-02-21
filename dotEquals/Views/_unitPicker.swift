@@ -13,18 +13,24 @@ struct _unitPicker: View {
     @Binding var showValue:Bool
     var unitList:[Unit]
     var pickerID:Int // Hack to get picker to reload data. When ID changes, picker reloads data.
+    var alignRight:Bool
+    var width:CGFloat
     
     var body: some View {
         
         Picker(selection: self.$selectedUnitIndex, label: Text("Select Unit")) {
-            ForEach(0 ..< self.unitList.count, id: \.self) {
-                Text("\(self.unitList[$0].name)") //.alignmentGuide(.leading, computeValue: { d in d[.leading] })
+            ForEach(0 ..< self.unitList.count) { index in
+                HStack(spacing: 2) {
+                    //if !self.alignRight { Spacer() }
+                    Text("\(self.unitList[index].name)")
+                    //if self.alignRight { Spacer() }
+                }.frame(width:self.width)
             }
         }
         .labelsHidden()
         .pickerStyle(WheelPickerStyle())
-        //.scaledToFill()
-        .frame(minWidth: 0, maxWidth: .infinity)
+        .id(self.pickerID)
+        .frame(width: self.width)
         .gesture(
             DragGesture() // Show or hide the input text field and remove the keyboard if it is enabled
                 .onEnded { _ in
@@ -34,8 +40,7 @@ struct _unitPicker: View {
                 self.showValue = false
             }
         )
-        .id(pickerID)
-        .clipped()
+        
         
     }
 }

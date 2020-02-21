@@ -9,9 +9,26 @@
 import SwiftUI
 
 struct ContentView: View {
+    @ObservedObject var controller = WatchViewController()
+    var categoryList = Categories.categories.filter { $0.type == "activity" }
+    
+    
     var body: some View {
-        Text("Hello, World!")
+        VStack {
+            //Logo().frame(width: 15, height: 10)
+            List {
+                ForEach(controller.activityList) { activity in
+                    NavigationLink(destination: ActivityDetail(controller: self.controller, activity: activity)) {
+                        ActivityRow(activity: activity)
+                            //.onTapGesture { self.controller.selectedActivity = activity }
+                    }
+                    
+                }
+            }
+        }
+        
     }
+    
 }
 
 struct ContentView_Previews: PreviewProvider {

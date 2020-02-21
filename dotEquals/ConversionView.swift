@@ -11,7 +11,7 @@ import SwiftUI
 struct ConversionView: View {
     
     // Home input
-    @ObservedObject var conversion:ConversionFactory
+    @ObservedObject var controller:IOSViewController
     var selectedMenu:MenuItem
     
     // State input
@@ -27,56 +27,62 @@ struct ConversionView: View {
             // Main content
             GeometryReader { geometry in
                 VStack(spacing: 0) {
-
+                    
                         _CategoryPicker(
-                        selectedCategoryIndex: self.$conversion.selectedCategoryIndex,
-                        categoryList: self.conversion.categories,
+                        selectedCategoryIndex: self.$controller.selectedCategoryIndex,
+                        categoryList: self.controller.categories,
                         pickerID: self.selectedMenu.id )
-                        .frame(height: geometry.size.height * 0.30 )
+                            .frame(width: geometry.size.width  , height: geometry.size.height * 0.30 )
                            // .animation(Animation.easeInOut(duration: 0.5))
                     
                     ZStack {
                         HStack(spacing: 0) {
                             ZStack {
                                 _unitPicker(
-                                    selectedUnitIndex: self.$conversion.selectedInputUnitIndex,
-                                    showValue: self.$conversion.showInputValue,
-                                    unitList: self.conversion.inputUnits,
-                                    pickerID: self.conversion.selectedInputUnitIndex)
+                                    selectedUnitIndex: self.$controller.selectedInputUnitIndex,
+                                    showValue: self.$controller.showInputValue,
+                                    unitList: self.controller.inputUnits,
+                                    pickerID: self.controller.selectedInputUnitIndex,
+                                    alignRight: false,
+                                    width: geometry.size.width * 0.45)
                                     
                                     
                                 _UnitValue(
                                     showPopover: self.$showPopover,
-                                    showTextfield: self.$conversion.showInputTextfield,
-                                    inputValueString: self.$conversion.inputValueString,
-                                    inputValueText: self.conversion.formatInputValue(self.conversion.inputValue),
-                                    selectedUnit: self.conversion.selectedInputUnit,
+                                    showTextfield: self.$controller.showInputTextfield,
+                                    inputValueString: self.$controller.inputValueString,
+                                    inputValueText: self.controller.formatInputValue(self.controller.inputValue),
+                                    selectedUnit: self.controller.selectedInputUnit,
                                     acceptInput: true)
-                                    .opacity(self.conversion.showInputValue ? 0.8 : 0.0 )
+                                    .opacity(self.controller.showInputValue ? 0.8 : 0.0 )
+                                    .frame(width: geometry.size.width * 0.45)
                                     
                                 
-                            }.frame(width: geometry.size.width * 0.45)
+                                }.frame(width: geometry.size.width * 0.45)
                             
-                            Spacer().frame(width: geometry.size.width * 0.10)
+                            Spacer().frame(width: geometry.size.width * 0.1)
                             
                             ZStack {
                                 _unitPicker(
-                                    selectedUnitIndex: self.$conversion.selectedOutputUnitIndex,
-                                    showValue: self.$conversion.showOutputValue,
-                                    unitList: self.conversion.outputUnits,
-                                    pickerID: self.conversion.selectedInputUnitIndex)
+                                    selectedUnitIndex: self.$controller.selectedOutputUnitIndex,
+                                    showValue: self.$controller.showOutputValue,
+                                    unitList: self.controller.outputUnits,
+                                    pickerID: self.controller.selectedInputUnitIndex,
+                                    alignRight: true,
+                                    width: geometry.size.width * 0.45)
                                 
                                 _UnitValue(
                                     showPopover: self.$showPopover,
-                                    showTextfield: self.$conversion.showOutputTextfield,
-                                    inputValueString: self.$conversion.outputValueString,
-                                    inputValueText: self.conversion.formatOutputValue(self.conversion.convertUnit(self.conversion.inputValue, inputUnit: self.conversion.selectedInputUnit, outputUnit: self.conversion.selectedOutputUnit), viewWidth: Int(geometry.size.width), viewHeight: Int(geometry.size.height)),
-                                    selectedUnit: self.conversion.selectedOutputUnit,
+                                    showTextfield: self.$controller.showOutputTextfield,
+                                    inputValueString: self.$controller.outputValueString,
+                                    inputValueText: self.controller.formatOutputValue(convertUnit(self.controller.inputValue, inputUnit: self.controller.selectedInputUnit, outputUnit: self.controller.selectedOutputUnit), viewWidth: Int(geometry.size.width), viewHeight: Int(geometry.size.height)),
+                                    selectedUnit: self.controller.selectedOutputUnit,
                                     acceptInput: false)
-                                    .opacity(self.conversion.showOutputValue ? 0.8 : 0.0 )
+                                    .opacity(self.controller.showOutputValue ? 0.8 : 0.0 )
+                                    .frame(width: geometry.size.width * 0.45)
                                 
                                 /*if self.showPopover {
-                                    Text(String(self.conversion.convertUnit(self.conversion.inputValue, conversionUnit: self.conversion.selectedOutputUnit)))
+                                    Text(String(self.controller.convertUnit(self.controller.inputValue, conversionUnit: self.controller.selectedOutputUnit)))
                                         .background(Color.dotBackgroundAccent)
                                         .opacity(0.9)
                                         .foregroundColor(Color.dotFont)
@@ -90,31 +96,30 @@ struct ConversionView: View {
                                         }
                                 }*/
                                 
-                            }
-                            .frame(width: geometry.size.width * 0.45)
-                            .clipped()
-                        }
+                                }.frame(width: geometry.size.width * 0.45)
+                            //.clipped()
+                        }.frame(width: geometry.size.width)
                         
                         _CenterArrows(
                             inputValueDeltaX: self.inputValueDeltaX,
                             inputValueDeltaY: self.inputValueDeltaY
                         )
-                            .frame(height: geometry.size.height * 0.22 )
+                            .frame(minHeight: geometry.size.width * 0.10 + 50, maxHeight: geometry.size.width * 0.10 + 150)
                         
                         _CenterDot(
-                            inputValue: self.$conversion.inputValue,
+                            inputValue: self.$controller.inputValue,
                             inputValueDeltaX: self.$inputValueDeltaX,
                             inputValueDeltaY: self.$inputValueDeltaY,
                             logoColor: self.selectedMenu.color)
-                            .frame(width: geometry.size.width * 0.10 + 20)
+                            .frame(width: geometry.size.width * 0.10 + 10)
                         
                         
                         
-                    }.frame(height: geometry.size.height * 0.40)
+                    }.frame(width: geometry.size.width, height: geometry.size.height * 0.40)
                      
                         VStack(spacing: 0) {
                             
-                            if self.conversion.selectedMenu.id == 1 {
+                            if self.controller.selectedMenu.id == 1 {
                             
                                 MagnifyingGlass(
                                     showSearchSheet: self.$showSearchSheet)
@@ -122,18 +127,18 @@ struct ConversionView: View {
                                     .sheet(isPresented: self.$showSearchSheet) {
                                 
                                 SearchSheet(
-                                    unitData: self.conversion.unitData,
-                                    searchResultID: self.$conversion.searchResultID,
+                                    unitData: self.controller.unitData,
+                                    searchResultID: self.$controller.searchResultID,
                                     showSearchSheet: self.$showSearchSheet)
                                     }
                                 
                             } else {
-                                Image(self.conversion.selectedCategory.name)
+                                /*Image(self.controller.selectedCategory.name)
                                     .resizable()
                                     .scaledToFit()
                                     .foregroundColor(Color.dotBackgroundAccent)
                                     .frame(height: geometry.size.height * 0.25)
-                                    .opacity(0.5)
+                                    .opacity(0.5)*/
                                 }
                         
                         }.frame(height: geometry.size.height * 0.30) // Fill in bottom third of screen
@@ -141,7 +146,7 @@ struct ConversionView: View {
                 
                 }.frame(height: geometry.size.height)
             }
-        }.modifier(DismissKeyboard(showTextfield: self.$conversion.showInputTextfield)) // Dismiss keyboard from InputValueTextField when clicking anywhere on screen
+        }.modifier(DismissKeyboard(showTextfield: self.$controller.showInputTextfield)) // Dismiss keyboard from InputValueTextField when clicking anywhere on screen
     }
 }
 

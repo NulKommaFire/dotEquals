@@ -1,5 +1,5 @@
 //
-//  ConversionFactory.swift
+//  IOSViewController.swift
 //  dotEquals
 //
 //  Created by Anders Munck on 18/02/2020.
@@ -8,7 +8,7 @@
 
 import SwiftUI
 
-class ConversionFactory: ObservableObject {
+class IOSViewController: ObservableObject {
 
     // Data
     let categoryData:[Category] = Categories.categories
@@ -41,7 +41,7 @@ class ConversionFactory: ObservableObject {
     @Published var selectedOutputUnit:Unit = Units.units[0]
     
     // Input value input
-    @Published var inputValue:Double = 1 { didSet { if inputValue < 0 { inputValue = 0 } } }
+    @Published var inputValue:Double = 1 { didSet { if inputValue < selectedInputUnit.inputMinimum { inputValue = selectedInputUnit.inputMinimum } } }
     @Published var inputValueDelta:Int = 0 // Value increasing or decreasing. Used for Arrow animation.
     
     // Input picker overlay
@@ -238,22 +238,6 @@ class ConversionFactory: ObservableObject {
     
     
     // CONVERSION FUNCTIONS //
-    
-    func convertUnit(_ inputValue: Double, inputUnit: Unit, outputUnit: Unit) -> Double {
-        
-        var convertedValue:Double = 0
-        
-        // Convert unit
-        if inputUnit.offset == outputUnit.offset {
-            convertedValue = inputValue * (inputUnit.factor / outputUnit.factor) + (inputUnit.offset - outputUnit.offset)
-        } else if inputUnit.offset < outputUnit.offset {
-            convertedValue = (inputValue - (outputUnit.factor / inputUnit.factor) * (outputUnit.offset - inputUnit.offset)) * inputUnit.factor / outputUnit.factor
-        } else if inputUnit.offset > outputUnit.offset {
-            convertedValue = inputValue * inputUnit.factor / outputUnit.factor + (inputUnit.factor / outputUnit.factor) * (inputUnit.offset - outputUnit.offset)
-        }
-        
-        return convertedValue
-    }
     
     func formatInputValue(_ inputValue: Double) -> String {
         let formattedInputValue = String(format: "%.1f", inputValue)

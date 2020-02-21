@@ -913,7 +913,7 @@
    "AppleNative": true,
    "factor": 0.55555555555556,
    "offset": 255.3722222,
-   "inputMinimum": 0,
+   "inputMinimum": -459.67,
    "inputStep": 0.1,
    "inputView": "Double"
  },

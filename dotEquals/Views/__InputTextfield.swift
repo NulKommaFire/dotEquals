@@ -21,7 +21,7 @@ struct __InputTextfield: View {
             textField.becomeFirstResponder()
         }
         .frame(height: 32)
-        .frame(minWidth: 0, maxWidth: .infinity, alignment: .bottomTrailing)
+        .frame(minWidth: 0, maxWidth: .infinity)
         .keyboardType(.decimalPad)
     }
 }

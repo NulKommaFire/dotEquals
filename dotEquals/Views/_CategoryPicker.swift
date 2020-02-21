@@ -17,9 +17,15 @@ struct _CategoryPicker: View {
     var body: some View {
         
             Picker(selection: self.$selectedCategoryIndex, label: Text("Select Category")) {
-                ForEach(0 ..< self.categoryList.count, id: \.self) {
-                 Text(self.categoryList[$0].name)
-                 .font(.title)
+                ForEach(0 ..< self.categoryList.count) { index in
+                    HStack {
+                        if self.categoryList[index].type == "activity" {
+                            Image(self.categoryList[index].name)
+                            Spacer()
+                        }
+                        Text(self.categoryList[index].name).font(.title)
+                    }//.frame(minWidth: 0, maxWidth: .infinity)
+                    
                  }
                 
             }

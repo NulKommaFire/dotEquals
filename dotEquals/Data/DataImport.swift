@@ -31,6 +31,7 @@ func load<T: Decodable>(_ filename: String) -> T {
     }
 }
 
+/*
 final class ImageStore {
     typealias _ImageDictionary = [String: CGImage]
     fileprivate var images: _ImageDictionary = [:]
@@ -63,3 +64,4 @@ final class ImageStore {
         return images.index(forKey: name)!
     }
 }
+ */

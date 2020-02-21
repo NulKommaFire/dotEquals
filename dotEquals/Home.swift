@@ -10,7 +10,7 @@ import SwiftUI
 
 struct Home: View {
     //@EnvironmentObject var settings: UserSettings
-    @ObservedObject var conversion = ConversionFactory()
+    @ObservedObject var controller = IOSViewController()
     
     var body: some View {
         ZStack {
@@ -20,22 +20,22 @@ struct Home: View {
                 VStack(alignment: .center, spacing: 0) {
                     
                         ConversionView(
-                            conversion: self.conversion,
-                            selectedMenu: self.conversion.selectedMenu)
+                            controller: self.controller,
+                            selectedMenu: self.controller.selectedMenu)
                         .frame(minWidth:0, maxWidth:.infinity, minHeight:0, maxHeight:.infinity, alignment:.top)
                    
                     HStack(spacing:0) {
                         
                         MenuButton(
-                            selectedMenu: self.$conversion.selectedMenu,
+                            selectedMenu: self.$controller.selectedMenu,
                             buttonValue: 0)
                         MenuButton(
-                            selectedMenu: self.$conversion.selectedMenu,
+                            selectedMenu: self.$controller.selectedMenu,
                             buttonValue: 1)
                         
-                    }.frame(minWidth:0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .center)
-                        .frame(height: geometry.size.height * 0.1)
-                }.frame(minWidth:0, maxWidth: .infinity, alignment: .center)
+                    }//.frame(minWidth:0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .center)
+                        .frame(height: 20)
+                }.frame(minWidth:0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .center)
             }
         }
         

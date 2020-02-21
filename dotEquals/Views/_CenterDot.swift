@@ -45,7 +45,7 @@ struct _CenterDot: View {
 
 /*struct dotEqualsLogo_Previews: PreviewProvider {
     
-    @ObservedObject var conversion = Conversion()
+    @ObservedObject var controller = Conversion()
     
     static var previews: some View {
         _CenterDot(inputValue: conversion.inputValue)

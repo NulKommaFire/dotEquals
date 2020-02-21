@@ -20,11 +20,11 @@ struct _UnitValue: View {
     var body: some View {
                 
         HStack {
+            if acceptInput { Spacer() }
             ZStack {
                 
                 Text("\(self.inputValueText)")
                 .frame(height: 32)
-                .frame(minWidth: 0, maxWidth: .infinity, alignment: .bottomTrailing)
                 .font(.title)
                 .opacity(self.showTextfield ? 0.0 : 1.0 )
                 
@@ -36,9 +36,12 @@ struct _UnitValue: View {
                 }
             }
             Text("\(self.selectedUnit.symbol)")
+            if !acceptInput { Spacer() }
         }
         .padding()
-        .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: 32)
+        .frame(height: 32)
+        .frame(minWidth: 0, maxWidth: .infinity)
+        //.frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: 32)
         .background(Color.dotBackgroundFocus)
         .onTapGesture {
             if self.acceptInput {
