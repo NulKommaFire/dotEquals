@@ -10,6 +10,7 @@ import SwiftUI
 
 extension Color {
     static let dotFont = Color("dotFont")
+    static let dotFontAccent = Color("dotFontAccent")
     static let dotBackground = Color("dotBackground")
     static let dotLogo = Color("dotLogo")
     static let dotLogoAlternate = Color("dotLogoAlternate")

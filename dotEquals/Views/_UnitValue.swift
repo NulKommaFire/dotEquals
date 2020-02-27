@@ -25,8 +25,7 @@ struct _UnitValue: View {
                 
                 Text("\(self.inputValueText)")
                 .frame(height: 32)
-                .font(.title)
-                .opacity(self.showTextfield ? 0.0 : 1.0 )
+                    .font(.title)
                 
                 if showTextfield {
                     __InputTextfield(
@@ -41,7 +40,6 @@ struct _UnitValue: View {
         .padding()
         .frame(height: 32)
         .frame(minWidth: 0, maxWidth: .infinity)
-        //.frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: 32)
         .background(Color.dotBackgroundFocus)
         .onTapGesture {
             if self.acceptInput {

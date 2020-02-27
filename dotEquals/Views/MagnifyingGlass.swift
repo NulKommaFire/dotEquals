@@ -11,27 +11,48 @@ import SwiftUI
 struct MagnifyingGlass: View {
     
     @Binding var showSearchSheet:Bool
+    var selectedUnitText:String
     
     var body: some View {
-        GeometryReader { geometry in
-            Button(action: {
-                self.showSearchSheet.toggle()
-            }) {
-                Image(systemName: "magnifyingglass")
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .frame(height: geometry.size.height)
-                .foregroundColor(.dotBackgroundAccent)
+        VStack(spacing: 0) {
+            GeometryReader { geometry in
+                Button(action: {
+                    self.showSearchSheet.toggle()
+                }) {
+                    ZStack {
+                        
+                        Image(systemName: "magnifyingglass")
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(height: geometry.size.height)
+                            .foregroundColor(.dotBackgroundAccent)
+                        
+                        if self.selectedUnitText != "" {
+                            VStack(alignment: .center, spacing: 0) {
+                                Text("Did you know")
+                                    .font(.headline)
+                                    .foregroundColor(Color.dotFontAccent)
+                                    .frame(height: 20)
+                                Text("\(self.selectedUnitText)")
+                                    .font(.footnote)
+                                    .lineLimit(5)
+                                    .multilineTextAlignment(.center)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    //.frame(minWidth:0, maxWidth: geometry.size.width * 0.9, minHeight:0, maxHeight: .infinity, alignment: .top)
+                                    .foregroundColor(Color.dotFontAccent)
+                            }
+                            .frame(minWidth:0, maxWidth: .infinity, minHeight:0, maxHeight: .infinity)
+                            .animation(Animation.easeInOut(duration: 2.0))
+                        }
+                    }
+                }
             }
-            
-            
-        }
-        
+        }.frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .center)
     }
 }
 
 /*struct Search_Previews: PreviewProvider {
-    static var previews: some View {
-        MagnifyingGlass()
-    }
-}*/
+ static var previews: some View {
+ MagnifyingGlass()
+ }
+ }*/

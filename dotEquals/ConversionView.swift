@@ -20,6 +20,11 @@ struct ConversionView: View {
     @State var inputValueDeltaY:Int = 0
     @State var showPopover:Bool = false
     
+    // Height alignment: Total should be = 1
+    let topSectionHeight:CGFloat = 0.4
+    let midSectionHeight:CGFloat = 0.3
+    let botSectionHeight:CGFloat = 0.3
+    
     var body: some View {
         ZStack {
             BackgroundColor(color: Color.dotBackground)
@@ -32,8 +37,7 @@ struct ConversionView: View {
                         selectedCategoryIndex: self.$controller.selectedCategoryIndex,
                         categoryList: self.controller.categories,
                         pickerID: self.selectedMenu.id )
-                            .frame(width: geometry.size.width  , height: geometry.size.height * 0.30 )
-                           // .animation(Animation.easeInOut(duration: 0.5))
+                            .frame(width: geometry.size.width, height: geometry.size.height * self.topSectionHeight )
                     
                     ZStack {
                         HStack(spacing: 0) {
@@ -54,7 +58,7 @@ struct ConversionView: View {
                                     inputValueText: self.controller.formatInputValue(self.controller.inputValue),
                                     selectedUnit: self.controller.selectedInputUnit,
                                     acceptInput: true)
-                                    .opacity(self.controller.showInputValue ? 0.8 : 0.0 )
+                                    .opacity(self.controller.showInputValue ? 1.0 : 0.0 )
                                     .frame(width: geometry.size.width * 0.45)
                                     
                                 
@@ -78,7 +82,7 @@ struct ConversionView: View {
                                     inputValueText: self.controller.formatOutputValue(convertUnit(self.controller.inputValue, inputUnit: self.controller.selectedInputUnit, outputUnit: self.controller.selectedOutputUnit), viewWidth: Int(geometry.size.width), viewHeight: Int(geometry.size.height)),
                                     selectedUnit: self.controller.selectedOutputUnit,
                                     acceptInput: false)
-                                    .opacity(self.controller.showOutputValue ? 0.8 : 0.0 )
+                                    .opacity(self.controller.showOutputValue ? 1.0 : 0.0 )
                                     .frame(width: geometry.size.width * 0.45)
                                 
                                 /*if self.showPopover {
@@ -115,22 +119,23 @@ struct ConversionView: View {
                         
                         
                         
-                    }.frame(width: geometry.size.width, height: geometry.size.height * 0.40)
+                    }.frame(width: geometry.size.width, height: geometry.size.height * self.midSectionHeight)
                      
-                        VStack(spacing: 0) {
+                    HStack(alignment: .center) {
                             
                             if self.controller.selectedMenu.id == 1 {
                             
                                 MagnifyingGlass(
-                                    showSearchSheet: self.$showSearchSheet)
+                                    showSearchSheet: self.$showSearchSheet,
+                                    selectedUnitText: self.controller.selectedInputUnit.description)
                                     .frame(height: geometry.size.height * 0.1)
                                     .sheet(isPresented: self.$showSearchSheet) {
                                 
-                                SearchSheet(
-                                    unitData: self.controller.unitData,
-                                    searchResultID: self.$controller.searchResultID,
-                                    showSearchSheet: self.$showSearchSheet)
-                                    }
+                                    SearchSheet(
+                                        unitData: self.controller.unitData,
+                                        searchResultID: self.$controller.searchResultID,
+                                        showSearchSheet: self.$showSearchSheet)
+                                        }
                                 
                             } else {
                                 /*Image(self.controller.selectedCategory.name)
@@ -141,10 +146,10 @@ struct ConversionView: View {
                                     .opacity(0.5)*/
                                 }
                         
-                        }.frame(height: geometry.size.height * 0.30) // Fill in bottom third of screen
+                        }.frame(height: geometry.size.height * self.botSectionHeight)
                         
                 
-                }.frame(height: geometry.size.height)
+                }.frame(minHeight: 0, maxHeight: .infinity)
             }
         }.modifier(DismissKeyboard(showTextfield: self.$controller.showInputTextfield)) // Dismiss keyboard from InputValueTextField when clicking anywhere on screen
     }

@@ -24,26 +24,27 @@ func convertUnit(_ inputValue: Double, inputUnit: Unit, outputUnit: Unit) -> Dou
         
     } else if inputUnit.conversionType == "Temperature" {
         
-        // Adjust inputValue if Kelvin
-        if inputUnit.name == "Kelvin" { convertedValue -= 273.15 }
-
-        // Linear conversion with offset
-        if inputUnit.factor != 1 { // Check if Fahrenheit or Rankine
-
-            convertedValue = (inputValue - (outputUnit.factor / inputUnit.factor) * (outputUnit.offset - inputUnit.offset)) * inputUnit.factor / outputUnit.factor + 0
+        if (inputUnit.factor == outputUnit.factor) || (inputUnit.offset == outputUnit.offset) {
             
-            if outputUnit.factor != 1 { }
+            // Convert between Kelvin/Celsius, Rankine/Fahrenheit, or Kelvin/Rankine (linear conversion)
+            convertedValue = inputValue * (inputUnit.factor / outputUnit.factor) + (inputUnit.offset - outputUnit.offset)
+        
+        } else if inputUnit.name == "Fahrenheit" {
             
-        } else if inputUnit.factor == 1 { // Check if Kelvin or Celsius
-
-            convertedValue = (inputValue - 0 ) * inputUnit.factor / outputUnit.factor + (inputUnit.factor / outputUnit.factor) * (inputUnit.offset - outputUnit.offset)
+            // Convert from Fahrenheit to Celsius/Kelvin
+            convertedValue = (inputValue - 32) * 5/9
+            
+            if outputUnit.name == "Kelvin" { convertedValue += 273.15 }
+            
+        } else if inputUnit.name == "Rankine" {
+            
+            // convert from Rankine to Celsius
+            convertedValue = (inputValue - (outputUnit.factor / inputUnit.factor) * (outputUnit.offset - inputUnit.offset)) * 5/9 // If Fahrenheit uses offset to Kelvin (255,372), then this version gives the 32 in above calculation.
             
         } else {
-            print("!! convertUnit - Temperature units not accounted for in conversion")
+            print("!! convertUnit - No temperature conversion found")
         }
         
-        // Adjust outputValue if Rankine
-        if outputUnit.name == "Rankine" { convertedValue += 0 }
         
     } else if inputUnit.conversionType == "Array" {
         

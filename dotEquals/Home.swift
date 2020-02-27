@@ -34,7 +34,7 @@ struct Home: View {
                             buttonValue: 1)
                         
                     }//.frame(minWidth:0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .center)
-                        .frame(height: 20)
+                        .frame(minHeight: 50, maxHeight: 60)
                 }.frame(minWidth:0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .center)
             }
         }

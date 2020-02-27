@@ -15,10 +15,15 @@ struct GestureInput: ViewModifier {
     @State var oldOffsetHeight:Double = 0
     @State var oldOffsetWidth:Double = 0
     @State var valueIsChanging:Bool = false
+    @GestureState var isDetectingLongPress = false
     
     func body(content: Content) -> some View {
         content
-            .gesture(DragGesture()
+            .gesture(
+                LongPressGesture(minimumDuration: 300, maximumDistance: 8000)
+                .updating($isDetectingLongPress, body: { (currentState, state, transaction) in
+                    state = currentState
+                }).simultaneously(with: DragGesture()
                 .onChanged { value in
                     self.valueIsChanging = true
                     
@@ -45,13 +50,17 @@ struct GestureInput: ViewModifier {
                     self.oldOffsetWidth = currentOffsetWidth
                     
                 }
-            .onEnded { _ in
-                self.valueIsChanging = false
-                self.inputValueDeltaX = 0
-                self.inputValueDeltaY = 0
-            })
-            .opacity(valueIsChanging ? 0.5 : 1) // Make content fade when changing value
-        
+                .onEnded { _ in
+                    //self.valueIsChanging = false
+                    self.inputValueDeltaX = 0
+                    self.inputValueDeltaY = 0
+                }
+                    /*.onEnded { finished in
+                        self.valueIsChanging = false
+                    }*/)
+            )
+            .scaleEffect(isDetectingLongPress ? 0.9 : 1.0 )
+            .animation(.interactiveSpring())
         
     }
     

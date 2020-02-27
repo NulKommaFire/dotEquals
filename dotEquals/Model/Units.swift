@@ -17,6 +17,7 @@ struct Unit: Hashable, Codable, Identifiable {
     var category: String
     var dimension: String
     var name: String
+    var description: String
     var symbol: String
     var baseunit: Bool
     var system: String
