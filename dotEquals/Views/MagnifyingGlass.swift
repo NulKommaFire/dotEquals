@@ -12,10 +12,12 @@ struct MagnifyingGlass: View {
     
     @Binding var showSearchSheet:Bool
     var selectedUnitText:String
+    @State var textMaxWidth:CGFloat = 600
     
     var body: some View {
         VStack(spacing: 0) {
             GeometryReader { geometry in
+                
                 Button(action: {
                     self.showSearchSheet.toggle()
                 }) {
@@ -38,7 +40,7 @@ struct MagnifyingGlass: View {
                                     .lineLimit(5)
                                     .multilineTextAlignment(.center)
                                     .fixedSize(horizontal: false, vertical: true)
-                                    //.frame(minWidth:0, maxWidth: geometry.size.width * 0.9, minHeight:0, maxHeight: .infinity, alignment: .top)
+                                    .frame(maxWidth: geometry.size.width * 0.9)
                                     .foregroundColor(Color.dotFontAccent)
                             }
                             .frame(minWidth:0, maxWidth: .infinity, minHeight:0, maxHeight: .infinity)
