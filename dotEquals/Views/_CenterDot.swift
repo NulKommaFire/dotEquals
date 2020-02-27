@@ -12,10 +12,12 @@ struct _CenterDot: View {
     @Binding var inputValue:Double
     @Binding var inputValueDeltaX:Int
     @Binding var inputValueDeltaY:Int
+    @Binding var showTextfield:Bool
     var logoColor:Color
     
     var body: some View {
             GeometryReader { geometry in
+                
                 VStack(spacing: 0) {
                     ZStack {
                         Circle()
@@ -36,8 +38,10 @@ struct _CenterDot: View {
                     GestureInput(
                         inputValue: self.$inputValue,
                         inputValueDeltaX: self.$inputValueDeltaX,
-                        inputValueDeltaY: self.$inputValueDeltaY))
-            }
+                        inputValueDeltaY: self.$inputValueDeltaY,
+                        showTextfield: self.$showTextfield))
+                }
+            
     }
 }
 

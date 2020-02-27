@@ -23,7 +23,7 @@ struct _UnitValue: View {
             if acceptInput { Spacer() }
             ZStack {
                 
-                Text("\(self.inputValueText)")
+                Text("\(self.inputValueText)").opacity(showTextfield ? 0.0 : 1.0 )
                 .frame(height: 32)
                     .font(.title)
                 

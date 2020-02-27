@@ -114,6 +114,7 @@ struct ConversionView: View {
                             inputValue: self.$controller.inputValue,
                             inputValueDeltaX: self.$inputValueDeltaX,
                             inputValueDeltaY: self.$inputValueDeltaY,
+                            showTextfield: self.$controller.showInputTextfield,
                             logoColor: self.selectedMenu.color)
                             .frame(width: geometry.size.width * 0.10 + 10)
                         
