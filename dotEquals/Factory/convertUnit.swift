@@ -41,6 +41,13 @@ func convertUnit(_ inputValue: Double, inputUnit: Unit, outputUnit: Unit) -> Dou
             // convert from Rankine to Celsius
             convertedValue = (inputValue - (outputUnit.factor / inputUnit.factor) * (outputUnit.offset - inputUnit.offset)) * 5/9 // If Fahrenheit uses offset to Kelvin (255,372), then this version gives the 32 in above calculation.
             
+        } else if inputUnit.name == "Celsius" {
+            
+            // Convert from Celsius to Fahrenheit
+            convertedValue = inputValue * (inputUnit.factor / outputUnit.factor) + 32
+            
+            if outputUnit.name == "Rankine" { convertedValue += 491.67 - 32 }
+            
         } else {
             print("!! convertUnit - No temperature conversion found")
         }

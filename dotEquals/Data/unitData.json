@@ -2872,7 +2872,7 @@
    "AppleMethod": "stones",
    "AppleDimension": "UnitMass",
    "AppleNative": true,
-   "factor": 0.157473,
+   "factor": 6.35,
    "offset": 0,
    "inputMinimum": 0,
    "inputStep": 0.1,
