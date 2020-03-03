@@ -45,7 +45,9 @@ class IOSViewController: ObservableObject {
     @Published var inputValueDelta:Int = 0 // Value increasing or decreasing. Used for Arrow animation.
     
     // Input picker overlay
-    @Published var inputValueString:String = "" { didSet { self.inputValue = (inputValueString as NSString).doubleValue } } // Text value input.
+    @Published var inputValueString:String = "" { didSet {
+        let tempValueString = inputValueString.replacingOccurrences(of: ",", with: ".")
+        self.inputValue = (tempValueString as NSString).doubleValue } } // Text value input.
     @Published var showInputValue:Bool = true // Show inputValueTextfield in front of the Picker. Set to false when using picker.
     @Published var showInputTextfield:Bool = false { didSet { if showInputTextfield == true { inputValueString = "" } } } // Show the text-input overlay. Set to true when entering numbers manually
     
@@ -233,6 +235,7 @@ class IOSViewController: ObservableObject {
         print("Category = \(selectedCategory.name) (\(selectedCategoryIndex + 1) of \(categories.count))")
         print("inputUnit = \(selectedInputUnit.name) (\(selectedInputUnitIndex + 1) of \(inputUnits.count))")
         print("outputUnit = \(selectedOutputUnit.name) (\(selectedOutputUnitIndex + 1) of \(outputUnits.count))")
+        print("inputValue = \(inputValue)")
         print("-------------------")
     }
     
@@ -244,6 +247,7 @@ class IOSViewController: ObservableObject {
     
     func formatInputValue(_ inputValue: Double) -> String {
         let formattedInputValue = String(format: "%.1f", inputValue)
+        
         return formattedInputValue
     }
     
@@ -251,10 +255,12 @@ class IOSViewController: ObservableObject {
         
         let aspectRatio:Double = Double(viewHeight / viewWidth)
         
-        var formatDecimal = "%.2f"
-        var formatScientific = "%.2g"
+        //let availableDigits:Int = Int(viewWidth / 6)
         
-        if aspectRatio < 1 {
+        var formatDecimal = "%.1f"
+        var formatScientific = "%.1g"
+        
+        if aspectRatio < 1 { // Device is horizontal
             formatDecimal = "%.2f"
             formatScientific = "%.7g"
         } else {
@@ -269,6 +275,7 @@ class IOSViewController: ObservableObject {
         } else {
             formattedOutputValue = String(format: formatScientific, outputValue)
         }
+        
         return formattedOutputValue
         
     }

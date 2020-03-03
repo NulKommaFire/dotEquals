@@ -52,10 +52,11 @@ struct ConversionView: View {
                                     
                                     
                                 _UnitValue(
-                                    showPopover: self.$showPopover,
+                                    searchResultID: self.$controller.searchResultID,
                                     showTextfield: self.$controller.showInputTextfield,
                                     inputValueString: self.$controller.inputValueString,
                                     inputValueText: self.controller.formatInputValue(self.controller.inputValue),
+                                    inputValue: self.controller.inputValue,
                                     selectedUnit: self.controller.selectedInputUnit,
                                     acceptInput: true)
                                     .opacity(self.controller.showInputValue ? 1.0 : 0.0 )
@@ -76,29 +77,15 @@ struct ConversionView: View {
                                     width: geometry.size.width * 0.45)
                                 
                                 _UnitValue(
-                                    showPopover: self.$showPopover,
+                                    searchResultID: self.$controller.searchResultID,
                                     showTextfield: self.$controller.showOutputTextfield,
                                     inputValueString: self.$controller.outputValueString,
-                                    inputValueText: self.controller.formatOutputValue(convertUnit(self.controller.inputValue, inputUnit: self.controller.selectedInputUnit, outputUnit: self.controller.selectedOutputUnit), viewWidth: Int(geometry.size.width), viewHeight: Int(geometry.size.height)),
+                                    inputValueText: self.controller.formatOutputValue(convertUnit(self.controller.inputValue, inputUnit: self.controller.selectedInputUnit, outputUnit: self.controller.selectedOutputUnit), viewWidth: Int(geometry.size.width * 0.45), viewHeight: Int(geometry.size.height)),
+                                    inputValue: convertUnit(self.controller.inputValue, inputUnit: self.controller.selectedInputUnit, outputUnit: self.controller.selectedOutputUnit),
                                     selectedUnit: self.controller.selectedOutputUnit,
                                     acceptInput: false)
                                     .opacity(self.controller.showOutputValue ? 1.0 : 0.0 )
                                     .frame(width: geometry.size.width * 0.45)
-                                
-                                /*if self.showPopover {
-                                    Text(String(self.controller.convertUnit(self.controller.inputValue, conversionUnit: self.controller.selectedOutputUnit)))
-                                        .background(Color.dotBackgroundAccent)
-                                        .opacity(0.9)
-                                        .foregroundColor(Color.dotFont)
-                                        .offset(x: 0, y: -25)
-                                        .onAppear {
-                                            let delay = BlockOperation { Thread.sleep(forTimeInterval: 2) }
-                                            let removePopover = BlockOperation { self.showPopover = false }
-                                            removePopover.addDependency(delay)
-                                            delay.start()
-                                            removePopover.start()
-                                        }
-                                }*/
                                 
                                 }.frame(width: geometry.size.width * 0.45)
                             //.clipped()

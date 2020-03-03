@@ -64,6 +64,7 @@
 		5C82D74823FEAA2A00F76A7D /* dotWatchButtontyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D74723FEAA2A00F76A7D /* dotWatchButtontyle.swift */; };
 		5C82D74B23FEAC2000F76A7D /* Logo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D74923FEAC2000F76A7D /* Logo.swift */; };
 		5C82D7502400035600F76A7D /* Help.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D74F2400035600F76A7D /* Help.swift */; };
+		5CC681AC240A6ACB00434E1E /* FormattedNumber.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CC681AB240A6ACB00434E1E /* FormattedNumber.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -162,6 +163,7 @@
 		5C82D74723FEAA2A00F76A7D /* dotWatchButtontyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = dotWatchButtontyle.swift; sourceTree = "<group>"; };
 		5C82D74923FEAC2000F76A7D /* Logo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logo.swift; sourceTree = "<group>"; };
 		5C82D74F2400035600F76A7D /* Help.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Help.swift; sourceTree = "<group>"; };
+		5CC681AB240A6ACB00434E1E /* FormattedNumber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormattedNumber.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -329,6 +331,7 @@
 				5C82D71E23FBDF0900F76A7D /* MagnifyingGlass.swift */,
 				5C82D72023FBDF1900F76A7D /* SearchSheet.swift */,
 				5C82D72223FBDF2500F76A7D /* MenuButton.swift */,
+				5CC681AB240A6ACB00434E1E /* FormattedNumber.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -512,6 +515,7 @@
 				5C82D70523FBDD5200F76A7D /* Menu.swift in Sources */,
 				5C82D6B223FBD8E000F76A7D /* SceneDelegate.swift in Sources */,
 				5C82D72923FBF45D00F76A7D /* convertUnit.swift in Sources */,
+				5CC681AC240A6ACB00434E1E /* FormattedNumber.swift in Sources */,
 				5C82D70D23FBDE2A00F76A7D /* DismissKeyboard.swift in Sources */,
 				5C82D70123FBDCE000F76A7D /* Color.swift in Sources */,
 				5C82D72523FBDF3800F76A7D /* Home.swift in Sources */,
