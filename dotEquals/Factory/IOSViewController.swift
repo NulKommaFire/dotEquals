@@ -43,6 +43,7 @@ class IOSViewController: ObservableObject {
     // inputValue input
     @Published var inputValue:Double = 1 { didSet { if inputValue < selectedInputUnit.inputMinimum { inputValue = selectedInputUnit.inputMinimum } } }
     @Published var inputValueDelta:Int = 0 // Value increasing or decreasing. Used for Arrow animation.
+    @Published var switchUnits:Bool = false { didSet { if switchUnits == true {switchUnitsActions()} }}
     
     // Input picker overlay
     @Published var inputValueString:String = "" { didSet {
@@ -124,12 +125,21 @@ class IOSViewController: ObservableObject {
         print("- searchResultUnit = \(searchResultUnit.name) (ID = \(searchResultUnit.id), Dimension = \(searchResultUnit.dimension))")
         
         // Set Category
-        if let categoryIndex:Int = categoryData.firstIndex(where: { $0.type.contains("dimension") && $0.name == searchResultUnit.dimension }) {
-            print("- selectedCategoryIndex = \(categoryIndex) (name = \(categories[categoryIndex].name))")
-            selectedCategoryIndex = categoryIndex
-        } else {
-            print("!! Did not find categoryIndex from searchResultUnit. selectedCategoryIndex = 0")
-            selectedCategoryIndex = 0
+            if let categoryIndex:Int = categoryData.firstIndex(where: { $0.type.contains("dimension") && $0.name == searchResultUnit.dimension }) {
+                print("- selectedCategoryIndex = \(categoryIndex) (name = \(categories[categoryIndex].name))")
+                selectedCategoryIndex = categoryIndex
+            } else {
+                print("!! Did not find categoryIndex from searchResultUnit. selectedCategoryIndex = 0")
+                selectedCategoryIndex = 0
+            }
+        
+    }
+    
+    func switchUnitsActions() {
+        if let inputUnitIndex = inputUnits.firstIndex(where: { $0.id == selectedOutputUnit.id }) {
+            switchUnits = false
+            inputValue = convertUnit(inputValue, inputUnit: selectedInputUnit, outputUnit: selectedOutputUnit)
+            selectedInputUnitIndex = inputUnitIndex
         }
         
     }

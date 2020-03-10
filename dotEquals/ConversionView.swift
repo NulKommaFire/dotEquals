@@ -53,12 +53,14 @@ struct ConversionView: View {
                                     
                                 _UnitValue(
                                     searchResultID: self.$controller.searchResultID,
+                                    switchUnits: self.$controller.switchUnits,
                                     showTextfield: self.$controller.showInputTextfield,
                                     inputValueString: self.$controller.inputValueString,
                                     inputValueText: self.controller.formatInputValue(self.controller.inputValue),
                                     inputValue: self.controller.inputValue,
                                     selectedUnit: self.controller.selectedInputUnit,
-                                    acceptInput: true)
+                                    acceptInput: true,
+                                    selectedMenu: self.selectedMenu)
                                     .opacity(self.controller.showInputValue ? 1.0 : 0.0 )
                                     .frame(width: geometry.size.width * 0.45)
                                     
@@ -78,12 +80,14 @@ struct ConversionView: View {
                                 
                                 _UnitValue(
                                     searchResultID: self.$controller.searchResultID,
+                                    switchUnits: self.$controller.switchUnits,
                                     showTextfield: self.$controller.showOutputTextfield,
                                     inputValueString: self.$controller.outputValueString,
                                     inputValueText: self.controller.formatOutputValue(convertUnit(self.controller.inputValue, inputUnit: self.controller.selectedInputUnit, outputUnit: self.controller.selectedOutputUnit), viewWidth: Int(geometry.size.width * 0.45), viewHeight: Int(geometry.size.height)),
                                     inputValue: convertUnit(self.controller.inputValue, inputUnit: self.controller.selectedInputUnit, outputUnit: self.controller.selectedOutputUnit),
                                     selectedUnit: self.controller.selectedOutputUnit,
-                                    acceptInput: false)
+                                    acceptInput: false,
+                                    selectedMenu: self.selectedMenu)
                                     .opacity(self.controller.showOutputValue ? 1.0 : 0.0 )
                                     .frame(width: geometry.size.width * 0.45)
                                 

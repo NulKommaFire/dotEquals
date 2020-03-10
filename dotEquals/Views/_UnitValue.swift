@@ -10,12 +10,14 @@ import SwiftUI
 
 struct _UnitValue: View {
     @Binding var searchResultID:Int
+    @Binding var switchUnits:Bool
     @Binding var showTextfield:Bool
     @Binding var inputValueString:String
     var inputValueText:String
     var inputValue:Double
     var selectedUnit:Unit
     var acceptInput:Bool
+    var selectedMenu:MenuItem
     
     
     var body: some View {
@@ -44,9 +46,7 @@ struct _UnitValue: View {
             .background(Color.dotBackgroundFocus)
             .onTapGesture {
                 if self.acceptInput { self.showTextfield = true }
-                else {
-                    self.searchResultID = self.selectedUnit.id
-                    self.inputValueString = String(self.inputValue)}
+                else { self.switchUnits = true }
             }
             
         //}
