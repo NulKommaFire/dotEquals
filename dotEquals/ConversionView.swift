@@ -27,7 +27,6 @@ struct ConversionView: View {
     
     var body: some View {
         ZStack {
-            BackgroundColor(color: Color.dotBackground)
             
             // Main content
             GeometryReader { geometry in

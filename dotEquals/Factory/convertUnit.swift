@@ -48,6 +48,11 @@ func convertUnit(_ inputValue: Double, inputUnit: Unit, outputUnit: Unit) -> Dou
             
             if outputUnit.name == "Rankine" { convertedValue += 491.67 - 32 }
             
+        } else if inputUnit.name == "Kelvin" {
+            
+            // Convert from Kelving to Fahrenheit
+            convertedValue = (inputValue - 273.15) * 9/5 + 32
+            
         } else {
             print("!! convertUnit - No temperature conversion found")
         }

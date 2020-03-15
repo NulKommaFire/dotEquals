@@ -14,7 +14,8 @@ struct BackgroundColor: View {
     
     var body: some View {
         Rectangle()
-            .fill(color)
+        //.fill(LinearGradient(gradient: Gradient(colors: [.dotBackground, .dotBackgroundAccent, .dotBackground]), startPoint: .top, endPoint: .bottom))
+        .fill(color)
         .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
         .edgesIgnoringSafeArea(.all)
     }
