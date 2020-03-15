@@ -74,7 +74,7 @@ struct ConversionView: View {
                                     selectedUnitIndex: self.$controller.selectedOutputUnitIndex,
                                     showValue: self.$controller.showOutputValue,
                                     unitList: self.controller.outputUnits,
-                                    pickerID: self.controller.selectedInputUnitIndex,
+                                    pickerID: self.controller.selectedOutputUnitIndex,
                                     alignRight: true,
                                     width: geometry.size.width * 0.45)
                                 

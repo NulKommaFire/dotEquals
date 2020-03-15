@@ -29,7 +29,7 @@ struct _unitPicker: View {
         }
         .labelsHidden()
         .pickerStyle(WheelPickerStyle())
-        .id(self.pickerID)
+        .id(self.pickerStringId())
         .frame(width: self.width)
         .gesture(
             DragGesture() // Show or hide the input text field and remove the keyboard if it is enabled
@@ -40,8 +40,10 @@ struct _unitPicker: View {
                 self.showValue = false
             }
         )
-        
-        
+    }
+    
+    func pickerStringId() -> String {
+        return "Unit_\(self.selectedUnitIndex)_\(self.unitList.count)_\(self.unitList.first?.id ?? 0)_\(self.unitList.last?.id ?? 0)"
     }
 }
 

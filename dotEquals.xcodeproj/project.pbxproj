@@ -61,7 +61,6 @@
 		5C82D74123FE73C400F76A7D /* UnitRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D74023FE73C400F76A7D /* UnitRow.swift */; };
 		5C82D74323FE783400F76A7D /* ActivityDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D74223FE783400F76A7D /* ActivityDetail.swift */; };
 		5C82D74523FEA83800F76A7D /* ActivityRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D74423FEA83800F76A7D /* ActivityRow.swift */; };
-		5C82D74823FEAA2A00F76A7D /* dotWatchButtontyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D74723FEAA2A00F76A7D /* dotWatchButtontyle.swift */; };
 		5C82D74B23FEAC2000F76A7D /* Logo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D74923FEAC2000F76A7D /* Logo.swift */; };
 		5C82D7502400035600F76A7D /* Help.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C82D74F2400035600F76A7D /* Help.swift */; };
 /* End PBXBuildFile section */
@@ -159,7 +158,6 @@
 		5C82D74023FE73C400F76A7D /* UnitRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnitRow.swift; sourceTree = "<group>"; };
 		5C82D74223FE783400F76A7D /* ActivityDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityDetail.swift; sourceTree = "<group>"; };
 		5C82D74423FEA83800F76A7D /* ActivityRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityRow.swift; sourceTree = "<group>"; };
-		5C82D74723FEAA2A00F76A7D /* dotWatchButtontyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = dotWatchButtontyle.swift; sourceTree = "<group>"; };
 		5C82D74923FEAC2000F76A7D /* Logo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logo.swift; sourceTree = "<group>"; };
 		5C82D74F2400035600F76A7D /* Help.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Help.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -356,7 +354,6 @@
 		5C82D74623FEAA1A00F76A7D /* Modifiers */ = {
 			isa = PBXGroup;
 			children = (
-				5C82D74723FEAA2A00F76A7D /* dotWatchButtontyle.swift */,
 			);
 			path = Modifiers;
 			sourceTree = "<group>";
@@ -537,7 +534,6 @@
 				5C82D6D723FBD8E600F76A7D /* HostingController.swift in Sources */,
 				5C82D72A23FBF4E300F76A7D /* convertUnit.swift in Sources */,
 				5C82D6D523FBD8E600F76A7D /* ContentView.swift in Sources */,
-				5C82D74823FEAA2A00F76A7D /* dotWatchButtontyle.swift in Sources */,
 				5C82D74523FEA83800F76A7D /* ActivityRow.swift in Sources */,
 				5C82D73723FC4DD600F76A7D /* Color.swift in Sources */,
 				5C82D6DB23FBD8E600F76A7D /* NotificationController.swift in Sources */,

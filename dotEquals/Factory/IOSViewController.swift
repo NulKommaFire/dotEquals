@@ -26,9 +26,26 @@ class IOSViewController: ObservableObject {
     }
     
     // Picker input
-    @Published var selectedCategoryIndex:Int = 0 { didSet { selectedCategoryActions(categories[selectedCategoryIndex].id) }} // MARK: ActivityView Master for updating view
-    @Published var selectedInputUnitIndex:Int = 0 { didSet { selectedInputUnitActions(inputUnits[selectedInputUnitIndex].id) }} // MARK: ConversionView Master for updating view
-    @Published var selectedOutputUnitIndex:Int = 0 { didSet { selectedOutputUnitActions(outputUnits[selectedOutputUnitIndex].id) }}
+    @Published var selectedCategoryIndex:Int = 0 {
+        didSet {
+            selectedCategoryActions(categories[selectedCategoryIndex].id)
+        }
+    }
+    
+    // MARK: ActivityView Master for updating view
+    @Published var selectedInputUnitIndex:Int = 0 {
+        didSet {
+            print("selectedInputUnitIndex \(selectedInputUnitIndex)")
+            selectedInputUnitActions(inputUnits[selectedInputUnitIndex].id)
+        }
+    }
+    
+    // MARK: ConversionView Master for updating view
+    @Published var selectedOutputUnitIndex:Int = 0 {
+        didSet {
+            selectedOutputUnitActions(outputUnits[selectedOutputUnitIndex].id)
+        }
+    }
     
     // Picker arrays
     @Published var categories:[Category] = []
@@ -185,7 +202,9 @@ class IOSViewController: ObservableObject {
         if searchResultID == 0 {
             let tempUnitIndex = findBaseUnitIndex(inputUnits)
             print("- selectedInputUnitIndex = \(tempUnitIndex) - Category default unit")
-            selectedInputUnitIndex = tempUnitIndex
+            if tempUnitIndex != selectedInputUnitIndex {
+                selectedInputUnitIndex = tempUnitIndex
+            }
         } else {
             let tempUnitIndex = findUnitIndexFromID(searchResultID, inputArray: inputUnits)
             print("- selectedInputUnitIndex = \(tempUnitIndex) - Via searchResult")
@@ -223,7 +242,7 @@ class IOSViewController: ObservableObject {
         
         // Find index of outputUnit and update Picker
         let tempOutputUnitIndexWrapped:Int? = outputUnits.firstIndex { $0.id == tempOutputUnitID }
-        if let tempOutputUnitIndex = tempOutputUnitIndexWrapped {
+        if let tempOutputUnitIndex = tempOutputUnitIndexWrapped, selectedOutputUnitIndex != tempOutputUnitIndex {
             print("- selectedOutputUnitIndex = \(tempOutputUnitIndex) of \(outputUnits.count)")
             selectedOutputUnitIndex = tempOutputUnitIndex
         } else {
