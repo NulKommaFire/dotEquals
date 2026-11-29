@@ -50,6 +50,10 @@ final class AppModel {
     /// Counts the detents the dot has crossed, so haptics can fire on change.
     var detent: Int = 0
 
+    /// A drag commits to one axis and stays there for the rest of the gesture.
+    enum DragAxis { case undecided, fine, coarse }
+    @ObservationIgnored private var dragAxis: DragAxis = .undecided
+
     private let defaults = UserDefaults.standard
     private enum Key {
         static let mode = "selectedMode"
@@ -241,29 +245,93 @@ final class AppModel {
 
     // MARK: - The dot
 
-    /// How far the thumb travels for one step of the unit's own increment.
-    private let pointsPerStep: Double = 8
+    /// Travel per notch before the gesture starts to accelerate.
+    private let pointsPerNotch: Double = 8
+    /// How far the thumb moves before the gesture picks an axis.
+    private let axisLockDistance: Double = 10
+    /// Travel that stays strictly linear, so small corrections are predictable.
+    private let linearRange: Double = 56
 
-    /// Called while dragging. Horizontal is fine, vertical is ten times
-    /// coarser, and the value snaps to the unit's own step so the detents the
-    /// thumb feels are the digits on screen.
-    func drag(from start: Double, translation: CGSize, velocity: Double) {
-        let step = inputUnit.inputStep > 0 ? inputUnit.inputStep : 0.1
-        let fine = (translation.width / pointsPerStep).rounded()
-        let coarse = (-translation.height / pointsPerStep).rounded()
-        let stepped = start + fine * step + coarse * step * 10
-
-        let snapped = (stepped / step).rounded() * step
-        value = max(snapped, inputUnit.inputMinimum)
-
+    /// Called on every frame of a drag, with the translation since the finger
+    /// went down — not a delta. Three rules make this feel like an object:
+    ///
+    /// 1. The gesture commits to one axis. Sideways is fine, up and down is
+    ///    ten times coarser. Running both at once meant a 10pt wobble during a
+    ///    fine drag silently added a whole unit.
+    /// 2. The notch is sized from the value you started on, so the dot is as
+    ///    useful at 35,000 feet as it is at 1.2.
+    /// 3. Past the linear range the gesture accelerates with distance rather
+    ///    than speed, which keeps it exactly reversible: the value is a pure
+    ///    function of where your finger is, so dragging back to the start
+    ///    always lands on the number you left.
+    func drag(from start: Double, translation: CGSize, velocity: CGSize) {
         clock.isDragging = true
-        clock.velocity = velocity
-        detent = Int(fine + coarse * 10)
+
+        if dragAxis == .undecided {
+            let sideways = abs(translation.width)
+            let upDown = abs(translation.height)
+            guard max(sideways, upDown) >= axisLockDistance else {
+                clock.velocity = velocity.width / 1000
+                return
+            }
+            dragAxis = sideways >= upDown ? .fine : .coarse
+        }
+
+        let coarse = dragAxis == .coarse
+        // The scene follows the axis being dragged, so a vertical drag moves
+        // the world too.
+        clock.velocity = (coarse ? -velocity.height : velocity.width) / 1000
+
+        let distance = coarse ? -translation.height : translation.width
+        let notches = self.notches(for: distance)
+        let increment = notch(from: start, coarse: coarse)
+
+        // Add whole notches to the starting value rather than snapping it, so
+        // a typed 42.37 steps to 43.37 instead of jerking to 43.
+        let raw = start + notches * increment
+        value = max(cleaned(raw, increment: increment), inputUnit.inputMinimum)
+        detent = Int(notches)
     }
 
     func endDrag() {
         clock.isDragging = false
+        dragAxis = .undecided
         persist()
+    }
+
+    /// Distance to whole notches: linear at first, then accelerating. An odd
+    /// function of distance, so the gesture undoes itself exactly.
+    private func notches(for distance: Double) -> Double {
+        let magnitude = abs(distance)
+        let direction: Double = distance < 0 ? -1 : 1
+        let straight = min(magnitude, linearRange) / pointsPerNotch
+        let beyond = max(0, magnitude - linearRange) / pointsPerNotch
+        return direction * (straight + beyond + beyond * beyond / 40).rounded()
+    }
+
+    /// One notch, sized to the number being changed: two orders of magnitude
+    /// below it, and never finer than a unit that insists on its own step.
+    private func notch(from start: Double, coarse: Bool) -> Double {
+        let step = inputUnit.inputStep > 0 ? inputUnit.inputStep : 0.1
+        // Floored at the unit's own scale so the notch does not collapse to
+        // nothing when the value is at or near zero.
+        let magnitude = max(abs(start), step * 10)
+        let decade = pow(10, (log10(magnitude)).rounded(.down) - 2)
+        // Kitchen measures stay in quarters, and units counted in whole
+        // numbers stay whole.
+        let fractions = inputUnit.prefersFractions
+        let quantum = (fractions || step >= 1) ? step : 0.001
+        let fine = max(decade, quantum)
+        // A coarse notch is ten fine ones, except in the kitchen, where four
+        // quarter-cups make the useful jump.
+        return coarse ? fine * (fractions ? 4 : 10) : fine
+    }
+
+    /// Clears binary float dust without throwing away the user's precision.
+    private func cleaned(_ raw: Double, increment: Double) -> Double {
+        let places = min(8, max(0, Int(-(log10(increment)).rounded(.down)) + 2))
+        let factor = pow(10, Double(places))
+        return (raw * factor).rounded() / factor
     }
 
     // MARK: - Typing

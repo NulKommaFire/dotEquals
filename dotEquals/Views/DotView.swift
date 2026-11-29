@@ -14,8 +14,9 @@ struct DotView: View {
     let style: WorldStyle
     let clock: MotionClock
     let diameter: CGFloat
-    /// Drag reports the translation so far and the current velocity.
-    let onDrag: (CGSize, Double) -> Void
+    /// Drag reports the translation so far and the current velocity, both as
+    /// vectors: the model decides which axis the gesture is on.
+    let onDrag: (CGSize, CGSize) -> Void
     let onDragEnd: () -> Void
     let onTap: () -> Void
     let onDoubleTap: () -> Void
@@ -59,9 +60,7 @@ struct DotView: View {
             DragGesture(minimumDistance: 2)
                 .onChanged { gesture in
                     isDragging = true
-                    // Points per millisecond, which is what the clock expects.
-                    let velocity = gesture.velocity.width / 1000
-                    onDrag(gesture.translation, velocity)
+                    onDrag(gesture.translation, gesture.velocity)
                 }
                 .onEnded { _ in
                     isDragging = false
@@ -72,7 +71,7 @@ struct DotView: View {
         .onTapGesture { onTap() }
         .accessibilityElement()
         .accessibilityLabel("Value dial")
-        .accessibilityHint("Drag sideways to change the value, or double tap to swap the units. Tap to type a value.")
+        .accessibilityHint("Drag sideways for fine steps or up and down for coarse ones. Double tap to swap the units, or tap to type a value.")
         .accessibilityAddTraits(.isButton)
     }
 
