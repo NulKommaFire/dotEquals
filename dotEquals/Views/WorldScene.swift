@@ -185,9 +185,11 @@ enum WorldScene {
         }
 
         // The rule. Sixteenths, with a taller mark at the quarter and the inch.
-        // It sits between the rail and the readout, clear of both.
-        let stripY = size.height * 0.165
-        let stripHeight = 50.0
+        // Portrait puts it between the rail and the readout; landscape has no
+        // room up there, so it lies below the numbers instead.
+        let landscape = size.width > size.height
+        let stripY = size.height * (landscape ? 0.62 : 0.165)
+        let stripHeight = landscape ? 42.0 : 50.0
         context.fill(
             Path(CGRect(x: 0, y: stripY, width: size.width, height: stripHeight)),
             with: .color(Color(hex: 0xFFF6E4).opacity(0.9))
@@ -363,7 +365,7 @@ enum WorldScene {
         }
 
         // The main scale and, under it, a vernier at nine tenths of the pitch.
-        let mainY = size.height * 0.17
+        let mainY = size.height * (size.width > size.height ? 0.64 : 0.17)
         func scale(y: Double, pitch: Double, travel: Double, tall: Int, opacity: Double) {
             var x = wrap(travel, pitch * Double(tall)) - pitch * Double(tall)
             var index = 0

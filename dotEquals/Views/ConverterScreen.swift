@@ -12,6 +12,7 @@ struct ConverterScreen: View {
 
     @Bindable var model: AppModel
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @FocusState private var valueFieldFocused: Bool
     @State private var dragStartValue: Double = 0
     @State private var sharedCard: Image?
@@ -33,17 +34,9 @@ struct ConverterScreen: View {
                     }
             }
 
-            VStack(spacing: 0) {
-                topBar
-                WorldRail(model: model, style: style)
-                Spacer(minLength: 8)
-                conversion
-                Spacer(minLength: 8)
-                FactPanel(style: style, unit: model.inputUnit, fact: model.fact)
-                    .padding(.horizontal, 18)
-                modeBar
-            }
+            if isShort { shortLayout } else { tallLayout }
         }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .tint(style.accent)
         .sheet(isPresented: $model.showSearch) {
             SearchSheet(catalog: model.catalog) { unit in
@@ -64,6 +57,56 @@ struct ConverterScreen: View {
         .preferredColorScheme(model.mode == .worlds ? (style.lightInk ? .dark : .light) : nil)
     }
 
+    /// Landscape on a phone: 400 points of height cannot hold a column.
+    private var isShort: Bool { verticalSizeClass == .compact }
+
+    /// Wide screens centre the content rather than stretching it.
+    private let contentWidth: CGFloat = 540
+
+    private var tallLayout: some View {
+        VStack(spacing: 0) {
+            topBar
+            WorldRail(model: model, style: style)
+            Spacer(minLength: 8)
+            conversion
+            Spacer(minLength: 8)
+            FactPanel(style: style, unit: model.inputUnit, fact: model.fact, compact: false)
+                .padding(.horizontal, 18)
+                .frame(maxWidth: contentWidth)
+            modeBar
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private var shortLayout: some View {
+        VStack(spacing: 0) {
+            topBar
+            WorldRail(model: model, style: style)
+            HStack(alignment: .center, spacing: 14) {
+                valueRow(
+                    text: model.inputText, size: 38, unit: model.inputUnit,
+                    units: model.inputGroups, isInput: true
+                )
+                .frame(maxWidth: .infinity)
+
+                dot(diameter: 68)
+
+                valueRow(
+                    text: model.outputText, size: 30, unit: model.outputUnit,
+                    units: [(dimension: model.inputUnit.dimension, units: model.outputChoices)],
+                    isInput: false
+                )
+                .frame(maxWidth: .infinity)
+            }
+            .padding(.horizontal, 20)
+            .frame(maxHeight: .infinity)
+
+            FactPanel(style: style, unit: model.inputUnit, fact: model.fact, compact: true)
+                .padding(.horizontal, 18)
+            modeBar
+        }
+    }
+
     // MARK: - Top bar
 
     private var topBar: some View {
@@ -72,7 +115,7 @@ struct ConverterScreen: View {
                 model.showSearch = true
             } label: {
                 Image(systemName: "magnifyingglass")
-                    .font(.system(size: 17, weight: .semibold))
+                    .font(.system(.body, weight: .semibold))
                     .frame(width: 44, height: 44)
             }
             .accessibilityLabel("Search all units")
@@ -80,7 +123,7 @@ struct ConverterScreen: View {
             Spacer()
 
             Text(model.mode == .worlds ? model.activity.uppercased() : "CONVERT")
-                .font(.system(size: 11, weight: .bold))
+                .font(.system(.caption2, weight: .bold))
                 .tracking(1.6)
                 .foregroundStyle(style.inkSoft)
 
@@ -100,7 +143,7 @@ struct ConverterScreen: View {
                 preview: SharePreview(shareTitle, image: card)
             ) {
                 Image(systemName: "square.and.arrow.up")
-                    .font(.system(size: 17, weight: .semibold))
+                    .font(.system(.body, weight: .semibold))
                     .frame(width: 44, height: 44)
             }
         } else {
@@ -108,7 +151,7 @@ struct ConverterScreen: View {
                 sharedCard = ShareCardRenderer.render(model: model, style: style)
             } label: {
                 Image(systemName: "square.and.arrow.up")
-                    .font(.system(size: 17, weight: .semibold))
+                    .font(.system(.body, weight: .semibold))
                     .frame(width: 44, height: 44)
             }
             .accessibilityLabel("Make a card to share")
@@ -135,37 +178,8 @@ struct ConverterScreen: View {
                 isInput: true
             )
 
-            GeometryReader { geometry in
-                HStack {
-                    Spacer()
-                    DotView(
-                        style: style,
-                        clock: model.clock,
-                        diameter: min(96, geometry.size.width * 0.26),
-                        onDrag: { translation, velocity in
-                            model.drag(from: dragStartValue, translation: translation, velocity: velocity)
-                        },
-                        onDragEnd: {
-                            model.endDrag()
-                            dragStartValue = model.value
-                        },
-                        onTap: {
-                            model.beginTyping()
-                            valueFieldFocused = true
-                        },
-                        onDoubleTap: {
-                            model.swapUnits()
-                            dragStartValue = model.value
-                        }
-                    )
-                    Spacer()
-                }
-            }
-            .frame(height: 100)
-            .onAppear { dragStartValue = model.value }
-            .onChange(of: model.value) { _, new in
-                if !model.clock.isDragging { dragStartValue = new }
-            }
+            dot(diameter: 96)
+                .frame(height: 100)
 
             valueRow(
                 text: model.outputText,
@@ -176,6 +190,34 @@ struct ConverterScreen: View {
             )
         }
         .padding(.horizontal, 20)
+        .frame(maxWidth: contentWidth)
+    }
+
+    private func dot(diameter: CGFloat) -> some View {
+        DotView(
+            style: style,
+            clock: model.clock,
+            diameter: diameter,
+            onDrag: { translation, velocity in
+                model.drag(from: dragStartValue, translation: translation, velocity: velocity)
+            },
+            onDragEnd: {
+                model.endDrag()
+                dragStartValue = model.value
+            },
+            onTap: {
+                model.beginTyping()
+                valueFieldFocused = true
+            },
+            onDoubleTap: {
+                model.swapUnits()
+                dragStartValue = model.value
+            }
+        )
+        .onAppear { dragStartValue = model.value }
+        .onChange(of: model.value) { _, new in
+            if !model.clock.isDragging { dragStartValue = new }
+        }
     }
 
     @ViewBuilder
@@ -257,8 +299,8 @@ struct ConverterScreen: View {
             model.set(mode: mode)
         } label: {
             VStack(spacing: 3) {
-                Image(systemName: symbol).font(.system(size: 19, weight: .medium))
-                Text(title).font(.system(size: 11, weight: model.mode == mode ? .semibold : .regular))
+                Image(systemName: symbol).font(.system(.title3, weight: .medium))
+                Text(title).font(.system(.caption2, weight: model.mode == mode ? .semibold : .regular))
             }
             .frame(maxWidth: .infinity, minHeight: 44)
             .foregroundStyle(model.mode == mode ? style.accent : style.inkFaint)
@@ -323,10 +365,10 @@ private struct WorldRail: View {
         } label: {
             HStack(spacing: 6) {
                 if let symbol = item.symbol {
-                    Image(systemName: symbol).font(.system(size: 13, weight: .semibold))
+                    Image(systemName: symbol).font(.system(.footnote, weight: .semibold))
                 }
                 Text(item.name)
-                    .font(.system(size: isSelected ? 16 : 14, weight: isSelected ? .bold : .medium))
+                    .font(.system(isSelected ? .body : .subheadline, weight: isSelected ? .bold : .medium))
             }
             .padding(.horizontal, 14)
             .frame(minHeight: 40)
@@ -371,9 +413,9 @@ private struct UnitMenu: View {
         } label: {
             HStack(spacing: 5) {
                 Text(selected.name)
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(.system(.subheadline, weight: .semibold))
                 Text(selected.symbol)
-                    .font(.system(size: 14, weight: .regular))
+                    .font(.system(.subheadline))
                     .foregroundStyle(style.accent)
                 Image(systemName: "chevron.down")
                     .font(.system(size: 10, weight: .bold))
@@ -395,32 +437,37 @@ private struct FactPanel: View {
     let style: WorldStyle
     let unit: Unit
     let fact: String
+    /// Landscape has room for the fact but not for its header.
+    let compact: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 7) {
-            HStack(spacing: 7) {
-                Image(systemName: "book.closed.fill")
-                    .font(.system(size: 10, weight: .semibold))
-                Text(style.factLabel.uppercased())
-                    .font(.system(size: 10, weight: .bold))
-                    .tracking(1.3)
-                Spacer()
-                Text(unit.name)
-                    .font(.system(size: 10, weight: .semibold))
-                    .lineLimit(1)
-                    .truncationMode(.tail)
-                    .layoutPriority(-1)
-                    .foregroundStyle(style.inkFaint)
+            if !compact {
+                HStack(spacing: 7) {
+                    Image(systemName: "book.closed.fill")
+                        .font(.system(.caption2, weight: .semibold))
+                    Text(style.factLabel.uppercased())
+                        .font(.system(.caption2, weight: .bold))
+                        .tracking(1.3)
+                    Spacer()
+                    Text(unit.name)
+                        .font(.system(.caption2, weight: .semibold))
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                        .layoutPriority(-1)
+                        .foregroundStyle(style.inkFaint)
+                }
+                .foregroundStyle(style.accent)
             }
-            .foregroundStyle(style.accent)
 
             Text(fact)
-                .font(.system(size: 13.5))
-                .lineSpacing(2)
+                .font(.system(compact ? .caption : .footnote))
+                .lineSpacing(compact ? 1 : 2)
+                .lineLimit(compact ? 2 : nil)
                 .foregroundStyle(style.ink.opacity(0.9))
-                .fixedSize(horizontal: false, vertical: true)
+                .fixedSize(horizontal: false, vertical: !compact)
         }
-        .padding(14)
+        .padding(compact ? 10 : 14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
             RoundedRectangle(cornerRadius: 14, style: .continuous)
