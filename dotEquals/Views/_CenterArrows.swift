@@ -68,14 +68,12 @@ struct _CenterArrows: View {
                 }
                 .rotation3DEffect(.degrees(Double(self.inputValueDeltaY * -40)), axis: (x: 1, y: 0, z: 0))
                 .rotation3DEffect(.degrees(Double(self.inputValueDeltaX * 20)), axis: (x: 0, y: 1, z: 1))
-            .animation(.easeInOut)
+            .animation(.easeInOut, value: [inputValueDeltaX, inputValueDeltaY])
         }
         
     }
 }
 
-struct dotArrows_Previews: PreviewProvider {
-    static var previews: some View {
-        _CenterArrows(inputValueDeltaX: 5, inputValueDeltaY: 0)
-    }
+#Preview {
+    _CenterArrows(inputValueDeltaX: 5, inputValueDeltaY: 0)
 }

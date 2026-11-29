@@ -52,18 +52,6 @@ struct _UnitValue: View {
         //}
     }
     
-    func getOptimalFontSize(_ digits: Int, viewWidth: Int, preferredSize: Int, minimumSize: Int) -> Int {
-        
-        let fontSizeWidthRatio:Double = 20 / 12.5 // Estimated average
-        var optimalSize = preferredSize
-        
-        optimalSize = Int(Double(viewWidth / digits) * fontSizeWidthRatio)
-            
-        if optimalSize > preferredSize { optimalSize = preferredSize }
-        if optimalSize <= minimumSize { optimalSize = minimumSize }
-        
-        return optimalSize
-    }
     
 }
 

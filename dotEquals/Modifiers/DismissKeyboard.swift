@@ -8,21 +8,14 @@
 
 import SwiftUI
 
+/// Taps anywhere outside the input field put the value display back.
+/// Hiding the text field removes it from the hierarchy, which gives up focus
+/// and dismisses the keyboard — no UIApplication window walking needed.
 struct DismissKeyboard: ViewModifier {
-    @Binding var showTextfield:Bool
-    
+    @Binding var showTextfield: Bool
+
     func body(content: Content) -> some View {
         content
-            .onTapGesture {
-                self.showTextfield = false
-                let keyWindow = UIApplication.shared.connectedScenes
-                        .filter({$0.activationState == .foregroundActive})
-                        .map({$0 as? UIWindowScene})
-                        .compactMap({$0})
-                        .first?.windows
-                        .filter({$0.isKeyWindow}).first
-                keyWindow?.endEditing(true)
-        }
+            .onTapGesture { showTextfield = false }
     }
 }
-

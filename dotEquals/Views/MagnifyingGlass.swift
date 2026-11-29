@@ -44,7 +44,7 @@ struct MagnifyingGlass: View {
                                     .foregroundColor(Color.dotFontAccent)
                             }
                             .frame(minWidth:0, maxWidth: .infinity, minHeight:0, maxHeight: .infinity)
-                            .animation(Animation.easeInOut(duration: 2.0))
+                            .animation(.easeInOut(duration: 2.0), value: self.selectedUnitText)
                         }
                     }
                 }

@@ -22,15 +22,9 @@ struct GestureInput: ViewModifier {
         content
             .gesture(
                 TapGesture() // Dismiss keyboard and hide textfield on inputUnit picker if tapped
-                    .onEnded {_ in
+                    .onEnded { _ in
+                        // Hiding the text field drops focus, which dismisses the keyboard.
                         self.showTextfield = false
-                        let keyWindow = UIApplication.shared.connectedScenes
-                            .filter({$0.activationState == .foregroundActive})
-                            .map({$0 as? UIWindowScene})
-                            .compactMap({$0})
-                            .first?.windows
-                            .filter({$0.isKeyWindow}).first
-                        keyWindow?.endEditing(true)
                 }.simultaneously(with:
                     LongPressGesture(minimumDuration: 300, maximumDistance: 8000) // Activate push down effect if held down
                         .updating($isDetectingLongPress, body: { (currentState, state, transaction) in
@@ -75,7 +69,7 @@ struct GestureInput: ViewModifier {
                              }*/)
             ))
             .scaleEffect(isDetectingLongPress ? 0.9 : 1.0 )
-            .animation(.interactiveSpring())
+            .animation(.interactiveSpring, value: isDetectingLongPress)
         
     }
     

@@ -9,35 +9,31 @@
 import SwiftUI
 
 struct _CategoryPicker: View {
-    
-    @Binding var selectedCategoryIndex:Int
-    var categoryList:[Category]
-    var pickerID:Int
-    
+
+    @Binding var selectedCategoryIndex: Int
+    var categoryList: [Category]
+    var pickerID: Int
+
     var body: some View {
-        
-            Picker(selection: self.$selectedCategoryIndex, label: Text("Select Category")) {
-                ForEach(0 ..< self.categoryList.count) { index in
-                    HStack {
-                        if self.categoryList[index].type == "activity" {
-                            Image(self.categoryList[index].name)
-                            Spacer()
-                        }
-                        Text(self.categoryList[index].name).font(.title)
-                    }//.frame(minWidth: 0, maxWidth: .infinity)
-                    
-                 }
-                
+        Picker(selection: $selectedCategoryIndex, label: Text("Select Category")) {
+            // Iterate over the elements, not a 0..<count range: the list changes
+            // when the menu switches, and a stale range crashes the picker.
+            ForEach(Array(categoryList.enumerated()), id: \.element.id) { index, category in
+                HStack {
+                    if category.type == "activity" {
+                        Image(category.name)
+                        Spacer()
+                    }
+                    Text(category.name).font(.title)
+                }
+                .tag(index)
             }
-            .labelsHidden()
-            .frame(minWidth: 0, maxWidth: .infinity)
-            .id(self.pickerID)
-        
+        }
+        .labelsHidden()
+        // Picker's default style changed to .menu in later iOS releases; the 2020
+        // design relies on a wheel filling the top of the screen.
+        .pickerStyle(.wheel)
+        .frame(minWidth: 0, maxWidth: .infinity)
+        .id(pickerID)
     }
 }
-
-/*struct CategoryPicker_Previews: PreviewProvider {
-    static var previews: some View {
-        CategoryPicker()
-    }
-}*/

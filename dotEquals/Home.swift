@@ -10,7 +10,7 @@ import SwiftUI
 
 struct Home: View {
     //@EnvironmentObject var settings: UserSettings
-    @ObservedObject var controller = IOSViewController()
+    @StateObject private var controller = IOSViewController()
     
     var body: some View {
         ZStack {
@@ -42,8 +42,6 @@ struct Home: View {
     }
 }
 
-struct Home_Previews: PreviewProvider {
-    static var previews: some View {
-        Home()
-    }
+#Preview {
+    Home()
 }

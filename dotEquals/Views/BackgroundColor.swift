@@ -17,12 +17,10 @@ struct BackgroundColor: View {
         //.fill(LinearGradient(gradient: Gradient(colors: [.dotBackground, .dotBackgroundAccent, .dotBackground]), startPoint: .top, endPoint: .bottom))
         .fill(color)
         .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
-        .edgesIgnoringSafeArea(.all)
+        .ignoresSafeArea()
     }
 }
 
-struct BackgroundColor_Previews: PreviewProvider {
-    static var previews: some View {
-        BackgroundColor(color: Color.dotBackground)
-    }
+#Preview {
+    BackgroundColor(color: Color.dotBackground)
 }

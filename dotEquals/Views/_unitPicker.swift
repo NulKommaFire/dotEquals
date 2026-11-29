@@ -9,46 +9,35 @@
 import SwiftUI
 
 struct _unitPicker: View {
-    @Binding var selectedUnitIndex:Int
-    @Binding var showValue:Bool
-    var unitList:[Unit]
-    var pickerID:Int // Hack to get picker to reload data. When ID changes, picker reloads data.
-    var alignRight:Bool
-    var width:CGFloat
-    
+    @Binding var selectedUnitIndex: Int
+    @Binding var showValue: Bool
+    var unitList: [Unit]
+    var pickerID: Int // Kept for call-site compatibility; the real identity is pickerStringId().
+    var alignRight: Bool
+    var width: CGFloat
+
     var body: some View {
-        
-        Picker(selection: self.$selectedUnitIndex, label: Text("Select Unit")) {
-            ForEach(0 ..< self.unitList.count, id: \.self) { index in
+        Picker(selection: $selectedUnitIndex, label: Text("Select Unit")) {
+            ForEach(Array(unitList.enumerated()), id: \.element.id) { index, unit in
                 HStack(spacing: 2) {
-                    //if !self.alignRight { Spacer() }
-                    Text("\(self.unitList[index].name)")
-                    //if self.alignRight { Spacer() }
-                }.frame(width:self.width)
+                    Text(unit.name)
+                }
+                .frame(width: width)
+                .tag(index)
             }
         }
         .labelsHidden()
-        .pickerStyle(WheelPickerStyle())
-        .id(self.pickerStringId())
-        .frame(width: self.width)
+        .pickerStyle(.wheel)
+        .id(pickerStringId())
+        .frame(width: width)
         .gesture(
-            DragGesture() // Show or hide the input text field and remove the keyboard if it is enabled
-                .onEnded { _ in
-                    self.showValue = true
-            }
-            .onChanged { _ in
-                self.showValue = false
-            }
+            DragGesture() // Hide the value overlay while the wheel is being dragged
+                .onChanged { _ in showValue = false }
+                .onEnded { _ in showValue = true }
         )
     }
-    
+
     func pickerStringId() -> String {
-        return "Unit_\(self.selectedUnitIndex)_\(self.unitList.count)_\(self.unitList.first?.id ?? 0)_\(self.unitList.last?.id ?? 0)"
+        "Unit_\(selectedUnitIndex)_\(unitList.count)_\(unitList.first?.id ?? 0)_\(unitList.last?.id ?? 0)"
     }
 }
-
-/*struct InputPicker_Previews: PreviewProvider {
- static var previews: some View {
- InputPicker(conversion: $Conversion)
- }
- }*/

@@ -25,9 +25,12 @@ class IOSViewController: ObservableObject {
         didSet { if selectedMenu.id == 1 { initializeConversionView() } else if selectedMenu.id == 2 { initializeConversionView() } else { print("!! selectedMenu: MENU NOT FOUND") } }
     }
     
-    // Picker input
+    // Picker input.
+    // The arrays these index into are rebuilt as the user moves around, so every
+    // lookup is bounds-checked: an unguarded subscript here was a crash source.
     @Published var selectedCategoryIndex:Int = 0 {
         didSet {
+            guard categories.indices.contains(selectedCategoryIndex) else { return }
             selectedCategoryActions(categories[selectedCategoryIndex].id)
         }
     }
@@ -35,7 +38,7 @@ class IOSViewController: ObservableObject {
     // MARK: ActivityView Master for updating view
     @Published var selectedInputUnitIndex:Int = 0 {
         didSet {
-            print("selectedInputUnitIndex \(selectedInputUnitIndex)")
+            guard inputUnits.indices.contains(selectedInputUnitIndex) else { return }
             selectedInputUnitActions(inputUnits[selectedInputUnitIndex].id)
         }
     }
@@ -43,6 +46,7 @@ class IOSViewController: ObservableObject {
     // MARK: ConversionView Master for updating view
     @Published var selectedOutputUnitIndex:Int = 0 {
         didSet {
+            guard outputUnits.indices.contains(selectedOutputUnitIndex) else { return }
             selectedOutputUnitActions(outputUnits[selectedOutputUnitIndex].id)
         }
     }
@@ -111,7 +115,7 @@ class IOSViewController: ObservableObject {
                 print("- searchResultID = \(unitData[tempUnitIndex].id) (restored from UserDefaults)")
                 searchResultID = unitData[tempUnitIndex].id
             } else {
-                print("- searchResultID = 8 (No save found, default is 8)")
+                print("- searchResultID = 53 (no saved unit, falling back to the default)")
                 searchResultID = 53
             }
             
@@ -141,8 +145,11 @@ class IOSViewController: ObservableObject {
         let searchResultUnit:Unit = findUnitFromID(searchResultUnitID)
         print("- searchResultUnit = \(searchResultUnit.name) (ID = \(searchResultUnit.id), Dimension = \(searchResultUnit.dimension))")
         
-        // Set Category
-            if let categoryIndex:Int = categoryData.firstIndex(where: { $0.type.contains("dimension") && $0.name == searchResultUnit.dimension }) {
+        // Set Category.
+        // `categories` is the filtered + name-sorted list the picker shows, so the
+        // index has to be found in it. Looking it up in `categoryData` returned an
+        // index into a different array and selected the wrong category.
+            if let categoryIndex:Int = categories.firstIndex(where: { $0.name == searchResultUnit.dimension }) {
                 print("- selectedCategoryIndex = \(categoryIndex) (name = \(categories[categoryIndex].name))")
                 selectedCategoryIndex = categoryIndex
             } else {
@@ -282,7 +289,8 @@ class IOSViewController: ObservableObject {
     
     func formatOutputValue(_ outputValue: Double, viewWidth: Int, viewHeight: Int) -> String {
         
-        let aspectRatio:Double = Double(viewHeight / viewWidth)
+        guard viewWidth > 0 else { return String(format: "%.2f", outputValue) }
+        let aspectRatio:Double = Double(viewHeight) / Double(viewWidth)
         
         //let availableDigits:Int = Int(viewWidth / 6)
         
@@ -412,6 +420,7 @@ class IOSViewController: ObservableObject {
         }
         
         // Find ID of closest unit
+        guard sortedUnitsArray.indices.contains(returnUnitIndex) else { return inputUnit.id }
         let returnUnitID = sortedUnitsArray[returnUnitIndex].id
         
         return returnUnitID
@@ -422,7 +431,7 @@ class IOSViewController: ObservableObject {
         if let tempUnitIndex = unitsArray.firstIndex(where: { $0.baseunit }) {
             return tempUnitIndex
         } else {
-            print("!! findDefaultUnitIndex: No default unit found for \(unitsArray[0].category)")
+            print("!! findDefaultUnitIndex: No default unit found for \(unitsArray.first?.category ?? "empty array")")
             return 0
         }
     }
