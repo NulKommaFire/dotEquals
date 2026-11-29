@@ -418,7 +418,7 @@ enum WorldScene {
                     )
                     context.fill(
                         Path(ellipseIn: rect),
-                        with: .color(.white.opacity(fade * (0.13 - Double(ring) * 0.055)))
+                        with: .color(.white.opacity(fade * (0.10 - Double(ring) * 0.042)))
                     )
                 }
             }
@@ -513,7 +513,7 @@ private enum Motes {
     static let fine = make(count: 60, seed: 0xB33F5)
     static let rain = make(count: 80, seed: 0xA17B3)
     static let stars = make(count: 54, seed: 0x5742)
-    static let clouds = make(count: 7, seed: 0xC10D)
+    static let clouds = make(count: 5, seed: 0xC10D)
 
     private static func make(count: Int, seed: UInt64) -> [Mote] {
         var state = seed | 1

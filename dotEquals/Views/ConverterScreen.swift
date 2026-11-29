@@ -22,6 +22,17 @@ struct ConverterScreen: View {
         ZStack {
             WorldBackdrop(style: style, clock: model.clock)
 
+            // Only while the keypad is up: a tap on empty space finishes the
+            // entry. It sits under the content, so the controls still win.
+            if model.isTypingValue {
+                Color.clear
+                    .contentShape(Rectangle())
+                    .onTapGesture {
+                        model.commitTyping()
+                        valueFieldFocused = false
+                    }
+            }
+
             VStack(spacing: 0) {
                 topBar
                 WorldRail(model: model, style: style)
@@ -396,6 +407,9 @@ private struct FactPanel: View {
                 Spacer()
                 Text(unit.name)
                     .font(.system(size: 10, weight: .semibold))
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                    .layoutPriority(-1)
                     .foregroundStyle(style.inkFaint)
             }
             .foregroundStyle(style.accent)

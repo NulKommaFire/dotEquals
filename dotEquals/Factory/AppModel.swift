@@ -32,7 +32,19 @@ final class AppModel {
     var value: Double
 
     var isTypingValue = false
-    var typedValue = ""
+    /// Typing updates the conversion live; waiting for Done would leave the
+    /// two halves of the screen disagreeing while you type.
+    var typedValue = "" {
+        didSet {
+            guard isTypingValue, typedValue != oldValue else { return }
+            let cleaned = typedValue.replacingOccurrences(of: ",", with: ".")
+            // An empty field leaves the last value standing: clearing the
+            // text to type a new number should not blank the conversion.
+            if let typed = Double(cleaned) {
+                value = max(typed, inputUnit.inputMinimum)
+            }
+        }
+    }
     var showSearch = false
 
     /// Counts the detents the dot has crossed, so haptics can fire on change.
