@@ -17,4 +17,15 @@ extension Color {
     static let dotBackgroundFocus = Color("dotBackgroundFocus")
     static let dotBackgroundAccent = Color("dotBackgroundAccent")
     static let dotTransparent = Color("dotTransparent")
+
+    /// The worlds are authored as hex, the way the design was drawn.
+    init(hex: UInt32, opacity: Double = 1) {
+        self.init(
+            .sRGB,
+            red: Double((hex >> 16) & 0xFF) / 255,
+            green: Double((hex >> 8) & 0xFF) / 255,
+            blue: Double(hex & 0xFF) / 255,
+            opacity: opacity
+        )
+    }
 }
