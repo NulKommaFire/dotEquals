@@ -14,7 +14,6 @@ struct ConverterScreen: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @FocusState private var valueFieldFocused: Bool
-    @State private var dragStartValue: Double = 0
     @State private var sharedCard: Image?
 
     private var style: WorldStyle { model.world(for: colorScheme) }
@@ -199,25 +198,15 @@ struct ConverterScreen: View {
             clock: model.clock,
             diameter: diameter,
             onDrag: { translation, velocity in
-                model.drag(from: dragStartValue, translation: translation, velocity: velocity)
+                model.drag(translation: translation, velocity: velocity)
             },
-            onDragEnd: {
-                model.endDrag()
-                dragStartValue = model.value
-            },
+            onDragEnd: { model.endDrag() },
             onTap: {
                 model.beginTyping()
                 valueFieldFocused = true
             },
-            onDoubleTap: {
-                model.swapUnits()
-                dragStartValue = model.value
-            }
+            onDoubleTap: { model.swapUnits() }
         )
-        .onAppear { dragStartValue = model.value }
-        .onChange(of: model.value) { _, new in
-            if !model.clock.isDragging { dragStartValue = new }
-        }
     }
 
     @ViewBuilder

@@ -51,8 +51,14 @@ final class AppModel {
     var detent: Int = 0
 
     /// A drag commits to one axis and stays there for the rest of the gesture.
-    enum DragAxis { case undecided, fine, coarse }
+    enum DragAxis { case undecided, horizontal, vertical }
     @ObservationIgnored private var dragAxis: DragAxis = .undecided
+    @ObservationIgnored private var gear: Gear = .careful
+    @ObservationIgnored private var smoothedSpeed: Double = 0
+    @ObservationIgnored private var increments = Increments()
+    @ObservationIgnored private var lastDistance: Double = 0
+    /// Sub-notch travel carried to the next frame.
+    @ObservationIgnored private var carry: Double = 0
 
     private let defaults = UserDefaults.standard
     private enum Key {
@@ -245,26 +251,62 @@ final class AppModel {
 
     // MARK: - The dot
 
-    /// Travel per notch before the gesture starts to accelerate.
-    private let pointsPerNotch: Double = 8
     /// How far the thumb moves before the gesture picks an axis.
     private let axisLockDistance: Double = 10
-    /// Travel that stays strictly linear, so small corrections are predictable.
-    private let linearRange: Double = 56
+
+    /// The three gears. A notch is the base increment multiplied by the gear,
+    /// and the faster you drag the further you travel for each one — so a
+    /// flick is not just a fast version of a careful nudge, it is a coarser
+    /// one that lands on rounder numbers.
+    private enum Gear: Equatable {
+        case careful, brisk, fast
+
+        /// How far the thumb travels for one notch in this gear.
+        var travel: Double {
+            switch self {
+            case .careful: return 8
+            case .brisk: return 22
+            case .fast: return 44
+            }
+        }
+
+        /// Points per millisecond, smoothed, with a little hysteresis so the
+        /// gear does not chatter at a threshold.
+        static func engaged(at speed: Double, from current: Gear) -> Gear {
+            switch current {
+            case .careful:
+                if speed > 2.0 { return .fast }
+                if speed > 0.6 { return .brisk }
+                return .careful
+            case .brisk:
+                if speed > 2.0 { return .fast }
+                if speed < 0.45 { return .careful }
+                return .brisk
+            case .fast:
+                if speed < 0.45 { return .careful }
+                if speed < 1.5 { return .brisk }
+                return .fast
+            }
+        }
+    }
 
     /// Called on every frame of a drag, with the translation since the finger
-    /// went down — not a delta. Three rules make this feel like an object:
+    /// went down. The model it implements:
     ///
-    /// 1. The gesture commits to one axis. Sideways is fine, up and down is
-    ///    ten times coarser. Running both at once meant a 10pt wobble during a
-    ///    fine drag silently added a whole unit.
-    /// 2. The notch is sized from the value you started on, so the dot is as
-    ///    useful at 35,000 feet as it is at 1.2.
-    /// 3. Past the linear range the gesture accelerates with distance rather
-    ///    than speed, which keeps it exactly reversible: the value is a pure
-    ///    function of where your finger is, so dragging back to the start
-    ///    always lands on the number you left.
-    func drag(from start: Double, translation: CGSize, velocity: CGSize) {
+    /// - Right or up increases, left or down decreases. The gesture commits to
+    ///   whichever axis it started on, so a wobble cannot add anything.
+    /// - **Speed picks the gear, not the axis.** Careful moves one base
+    ///   increment at a time, brisk moves ten, a flick moves a hundred.
+    /// - Every step lands on a multiple of the gear's own increment, so a
+    ///   brisk drag from 63.1 goes to 64, not 64.1. Rounding happens in the
+    ///   direction you are dragging.
+    /// - The base increment is sized to the number, so 0.1 near 63 and 100
+    ///   near 35,000.
+    ///
+    /// This is deliberately path-dependent: dragging out and back no longer
+    /// returns the exact starting value, because landing on round numbers
+    /// matters more than being able to undo by feel.
+    func drag(translation: CGSize, velocity: CGSize) {
         clock.isDragging = true
 
         if dragAxis == .undecided {
@@ -274,23 +316,52 @@ final class AppModel {
                 clock.velocity = velocity.width / 1000
                 return
             }
-            dragAxis = sideways >= upDown ? .fine : .coarse
+            dragAxis = sideways >= upDown ? .horizontal : .vertical
+            increments = self.increments(around: value)
+            gear = .careful
+            carry = 0
+            // Only the distance it took to decide is discarded, not everything
+            // travelled so far: a flick can arrive as a single coalesced event,
+            // and setting this to the current distance threw the whole gesture
+            // away.
+            lastDistance = along(translation) > 0 ? axisLockDistance : -axisLockDistance
+            // Seed the smoothing with the speed we already have, so a flick
+            // does not have to spend three frames climbing out of zero.
+            smoothedSpeed = abs(along(velocity)) / 1000
         }
 
-        let coarse = dragAxis == .coarse
-        // The scene follows the axis being dragged, so a vertical drag moves
-        // the world too.
-        clock.velocity = (coarse ? -velocity.height : velocity.width) / 1000
+        let distance = along(translation)
+        let speed = abs(along(velocity)) / 1000
+        clock.velocity = along(velocity) / 1000
 
-        let distance = coarse ? -translation.height : translation.width
-        let notches = self.notches(for: distance)
-        let increment = notch(from: start, coarse: coarse)
+        // Smoothed, because a raw velocity sample jumps around enough to flip
+        // gears several times a second.
+        smoothedSpeed = smoothedSpeed * 0.7 + speed * 0.3
+        gear = Gear.engaged(at: smoothedSpeed, from: gear)
 
-        // Add whole notches to the starting value rather than snapping it, so
-        // a typed 42.37 steps to 43.37 instead of jerking to 43.
-        let raw = start + notches * increment
-        value = max(cleaned(raw, increment: increment), inputUnit.inputMinimum)
-        detent = Int(notches)
+        let delta = distance - lastDistance
+        lastDistance = distance
+        guard delta != 0 else { return }
+
+        // Rounded, not truncated: the first step lands halfway into a notch,
+        // so a short flick in a high gear still does something. The remainder
+        // carries, so the error never accumulates.
+        carry += delta / gear.travel
+        let steps = carry.rounded()
+        guard steps != 0 else { return }
+        carry -= steps
+
+        let notch = self.notch(for: gear)
+        // Round towards travel first, so a step out of 63.1 lands on 64 going
+        // up and 63 going down, and every step after that is a whole notch.
+        let position = value / notch
+        let rounded = steps > 0
+            ? (position + 1e-6).rounded(.down)
+            : (position - 1e-6).rounded(.up)
+        let next = (rounded + steps) * notch
+
+        value = max(cleaned(next, increment: notch), inputUnit.inputMinimum)
+        detent &+= Int(steps)
     }
 
     func endDrag() {
@@ -299,37 +370,44 @@ final class AppModel {
         persist()
     }
 
-    /// Distance to whole notches: linear at first, then accelerating. An odd
-    /// function of distance, so the gesture undoes itself exactly.
-    private func notches(for distance: Double) -> Double {
-        let magnitude = abs(distance)
-        let direction: Double = distance < 0 ? -1 : 1
-        let straight = min(magnitude, linearRange) / pointsPerNotch
-        let beyond = max(0, magnitude - linearRange) / pointsPerNotch
-        return direction * (straight + beyond + beyond * beyond / 40).rounded()
+    private func along(_ vector: CGSize) -> Double {
+        dragAxis == .vertical ? -vector.height : vector.width
     }
 
-    /// One notch, sized to the number being changed: two orders of magnitude
-    /// below it, and never finer than a unit that insists on its own step.
-    private func notch(from start: Double, coarse: Bool) -> Double {
-        let step = inputUnit.inputStep > 0 ? inputUnit.inputStep : 0.1
-        // Floored at the unit's own scale so the notch does not collapse to
-        // nothing when the value is at or near zero.
-        let magnitude = max(abs(start), step * 10)
-        let decade = pow(10, (log10(magnitude)).rounded(.down) - 2)
-        // Kitchen measures stay in quarters, and units counted in whole
-        // numbers stay whole.
-        let fractions = inputUnit.prefersFractions
-        let quantum = (fractions || step >= 1) ? step : 0.001
-        let fine = max(decade, quantum)
-        // A coarse notch is ten fine ones, except in the kitchen, where four
-        // quarter-cups make the useful jump.
-        return coarse ? fine * (fractions ? 4 : 10) : fine
+    /// What each gear is worth for the number being changed.
+    ///
+    /// Careful is always the unit's own step — 0.1 of a litre, a quarter cup,
+    /// a whole foot of sea water — whatever the size of the number. Sizing
+    /// the careful step by magnitude was the mistake: at 143 litres the
+    /// finest move became a whole litre, so there was no way to nudge.
+    ///
+    /// The upper gears exist to cover ground, so those do scale: brisk is ten
+    /// careful steps, or one hundredth of the number, whichever is larger.
+    private func increments(around value: Double) -> Increments {
+        let careful = inputUnit.inputStep > 0 ? inputUnit.inputStep : 0.1
+        let magnitude = max(abs(value), careful * 10)
+        let hundredth = pow(10, (log10(magnitude)).rounded(.down) - 2)
+        let brisk = max(careful * 10, hundredth)
+        return Increments(careful: careful, brisk: brisk, fast: brisk * 10)
     }
 
-    /// Clears binary float dust without throwing away the user's precision.
+    struct Increments {
+        var careful: Double = 0.1
+        var brisk: Double = 1
+        var fast: Double = 10
+    }
+
+    private func notch(for gear: Gear) -> Double {
+        switch gear {
+        case .careful: return increments.careful
+        case .brisk: return increments.brisk
+        case .fast: return increments.fast
+        }
+    }
+
+    /// Clears binary float dust from the snapped value.
     private func cleaned(_ raw: Double, increment: Double) -> Double {
-        let places = min(8, max(0, Int(-(log10(increment)).rounded(.down)) + 2))
+        let places = min(8, max(0, Int(-(log10(increment)).rounded(.down)) + 1))
         let factor = pow(10, Double(places))
         return (raw * factor).rounded() / factor
     }
