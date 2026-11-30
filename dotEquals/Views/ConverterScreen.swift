@@ -15,12 +15,21 @@ struct ConverterScreen: View {
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @FocusState private var valueFieldFocused: Bool
     @State private var sharedCard: Image?
+    /// Where the world rail ends, so the scenes can place their instruments
+    /// under it rather than at a guessed fraction of the screen.
+    @State private var railBottom: CGFloat = 0
+    /// Where the readout begins. The instruments are drawn in the gap between
+    /// the two, and step aside when large text closes it.
+    @State private var readoutTop: CGFloat = .greatestFiniteMagnitude
 
     private var style: WorldStyle { model.world(for: colorScheme) }
 
     var body: some View {
         ZStack {
-            WorldBackdrop(style: style, clock: model.clock)
+            WorldBackdrop(
+                style: style, clock: model.clock,
+                railBottom: railBottom, readoutTop: readoutTop
+            )
 
             // Only while the keypad is up: a tap on empty space finishes the
             // entry. It sits under the content, so the controls still win.
@@ -34,6 +43,12 @@ struct ConverterScreen: View {
             }
 
             if isShort { shortLayout } else { tallLayout }
+        }
+        .onPreferenceChange(WorldRailBottom.self) { bottom in
+            railBottom = bottom
+        }
+        .onPreferenceChange(ReadoutTop.self) { top in
+            readoutTop = top
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .tint(style.accent)
@@ -66,8 +81,10 @@ struct ConverterScreen: View {
         VStack(spacing: 0) {
             topBar
             WorldRail(model: model, style: style)
+                .reportsRailBottom()
             Spacer(minLength: 8)
             conversion
+                .reportsReadoutTop()
             Spacer(minLength: 8)
             FactPanel(style: style, unit: model.inputUnit, fact: model.fact, compact: false)
                 .padding(.horizontal, 18)
@@ -81,14 +98,17 @@ struct ConverterScreen: View {
         VStack(spacing: 0) {
             topBar
             WorldRail(model: model, style: style)
+                .reportsRailBottom()
             HStack(alignment: .center, spacing: 14) {
                 valueRow(
                     text: model.inputText, size: 38, unit: model.inputUnit,
                     units: model.inputGroups, isInput: true
                 )
                 .frame(maxWidth: .infinity)
+                .reportsReadoutTop()
 
                 dot(diameter: 68)
+                    .reportsReadoutTop()
 
                 valueRow(
                     text: model.outputText, size: 30, unit: model.outputUnit,
@@ -96,6 +116,7 @@ struct ConverterScreen: View {
                     isInput: false
                 )
                 .frame(maxWidth: .infinity)
+                .reportsReadoutTop()
             }
             .padding(.horizontal, 20)
             .frame(maxHeight: .infinity)
@@ -276,11 +297,6 @@ struct ConverterScreen: View {
         }
         .padding(.top, 10)
         .padding(.bottom, 4)
-        .overlay(alignment: .top) {
-            Rectangle()
-                .fill(style.ink.opacity(0.12))
-                .frame(height: 1)
-        }
     }
 
     private func modeButton(_ mode: AppModel.Mode, title: String, symbol: String) -> some View {
@@ -413,7 +429,7 @@ private struct UnitMenu: View {
             .padding(.horizontal, 12)
             .frame(minHeight: 44)
             .foregroundStyle(style.ink)
-            .background(Capsule().fill(style.ink.opacity(0.08)))
+            .contentShape(Capsule())
         }
         .accessibilityLabel("\(selected.name). Change unit")
     }
@@ -461,10 +477,6 @@ private struct FactPanel: View {
         .background(
             RoundedRectangle(cornerRadius: 14, style: .continuous)
                 .fill(style.lightInk ? Color.black.opacity(0.28) : Color.white.opacity(0.5))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .strokeBorder(style.accent.opacity(0.25), lineWidth: 1)
         )
     }
 }

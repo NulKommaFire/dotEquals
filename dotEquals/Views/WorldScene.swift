@@ -18,6 +18,13 @@ enum WorldScene {
         depth: Double,
         speed: Double,
         flow: Double,
+        /// The gap the two instrument scenes draw in, in this canvas's own
+        /// coordinates: from where the world rail ends to where the readout
+        /// begins. Anything else guesses at a fraction of the screen and gets
+        /// it wrong on some device or text size. Zero and infinity mean not
+        /// measured yet — the share card never measures, and uses the fallback.
+        railBottom: Double,
+        readoutTop: Double,
         context: inout GraphicsContext,
         size: CGSize
     ) {
@@ -28,11 +35,11 @@ enum WorldScene {
         case .simmer: simmer(style, phase, speed, &context, size, dense: false)
         case .foam: simmer(style, phase, speed, &context, size, dense: true)
         case .furrows: furrows(style, phase, speed, &context, size)
-        case .grain: grain(style, phase, speed, &context, size)
+        case .grain: grain(style, phase, speed, railBottom, readoutTop, &context, size)
         case .rain: rain(style, phase, speed, flow, &context, size)
         case .lanes: lanes(style, phase, speed, &context, size)
         case .descent: descent(style, phase, speed, &context, size)
-        case .vernier: vernier(style, phase, speed, &context, size)
+        case .vernier: vernier(style, phase, speed, railBottom, readoutTop, &context, size)
         }
     }
 
@@ -161,6 +168,7 @@ enum WorldScene {
     /// sawdust that only appears when you are working fast.
     private static func grain(
         _ style: WorldStyle, _ phase: Double, _ speed: Double,
+        _ railBottom: Double, _ readoutTop: Double,
         _ context: inout GraphicsContext, _ size: CGSize
     ) {
         // Grain.
@@ -185,33 +193,51 @@ enum WorldScene {
         }
 
         // The rule. Sixteenths, with a taller mark at the quarter and the inch.
-        // Portrait puts it between the rail and the readout; landscape has no
-        // room up there, so it lies below the numbers instead.
+        // It lies in the gap between the rail and the readout, shrinking to fit
+        // and standing down altogether when large text closes the gap. It used
+        // to sit at a fraction of the screen height, which overlapped the rail
+        // in portrait and the fact panel in landscape. The fraction survives
+        // only for the share card, which has neither to measure.
         let landscape = size.width > size.height
-        let stripY = size.height * (landscape ? 0.62 : 0.165)
-        let stripHeight = landscape ? 42.0 : 50.0
-        context.fill(
-            Path(CGRect(x: 0, y: stripY, width: size.width, height: stripHeight)),
-            with: .color(Color(hex: 0xFFF6E4).opacity(0.9))
-        )
-        let sixteenth = 11.0
-        var x = -sixteenth * 16 + wrap(phase, sixteenth * 16)
-        var tick = 0
-        while x < size.width + sixteenth * 16 {
-            let isInch = tick % 16 == 0
-            let isQuarter = tick % 4 == 0
-            let height = isInch ? 26.0 : (isQuarter ? 16.0 : 9.0)
-            let mark = Path(CGRect(
-                x: x, y: stripY + stripHeight - height,
-                width: isInch ? 2 : 1, height: height
-            ))
-            context.fill(mark, with: .color(Color(hex: 0x3E2814).opacity(isInch ? 0.85 : 0.55)))
-            x += sixteenth
-            tick += 1
+        let measured = railBottom > 0 && readoutTop < .greatestFiniteMagnitude
+        // Landscape leaves about forty points between the rail and the numbers,
+        // so the instrument keeps less air around it there.
+        let margin = measured && readoutTop - railBottom < 60 ? 6.0 : 10.0
+        let stripY = railBottom > 0
+            ? railBottom + margin
+            : size.height * (landscape ? 0.62 : 0.165)
+        let preferred = landscape ? 36.0 : 50.0
+        let stripHeight = measured
+            ? min(preferred, readoutTop - stripY - margin)
+            : preferred
+        // Below this the rule is a smear rather than a scale, so it is better
+        // left out: the grain behind it carries the world on its own.
+        let showsRule = stripHeight >= 18
+        if showsRule {
+            context.fill(
+                Path(CGRect(x: 0, y: stripY, width: size.width, height: stripHeight)),
+                with: .color(Color(hex: 0xFFF6E4).opacity(0.9))
+            )
+            let sixteenth = 11.0
+            var x = -sixteenth * 16 + wrap(phase, sixteenth * 16)
+            var tick = 0
+            while x < size.width + sixteenth * 16 {
+                let isInch = tick % 16 == 0
+                let isQuarter = tick % 4 == 0
+                let full = isInch ? 26.0 : (isQuarter ? 16.0 : 9.0)
+                let height = min(full, stripHeight - 6)
+                let mark = Path(CGRect(
+                    x: x, y: stripY + stripHeight - height,
+                    width: isInch ? 2 : 1, height: height
+                ))
+                context.fill(mark, with: .color(Color(hex: 0x3E2814).opacity(isInch ? 0.85 : 0.55)))
+                x += sixteenth
+                tick += 1
+            }
         }
 
         // Sawdust.
-        if speed > 0.04 {
+        if showsRule, speed > 0.04 {
             for mote in Motes.fine.prefix(26) {
                 let y = stripY + stripHeight + 6 + mote.y * size.height * 0.5
                 let px = wrap(mote.x * size.width - phase * 2.4, size.width)
@@ -337,6 +363,7 @@ enum WorldScene {
     /// honest ornament a unit converter could have.
     private static func vernier(
         _ style: WorldStyle, _ phase: Double, _ speed: Double,
+        _ railBottom: Double, _ readoutTop: Double,
         _ context: inout GraphicsContext, _ size: CGSize
     ) {
         // Faint graph paper, drifting slowly.
@@ -365,13 +392,39 @@ enum WorldScene {
         }
 
         // The main scale and, under it, a vernier at nine tenths of the pitch.
-        let mainY = size.height * (size.width > size.height ? 0.64 : 0.17)
+        // The instrument lives in the same measured gap as the carpenter's rule.
+        // Where the gap is shallow — landscape, or large text — it draws tighter
+        // rather than dropping to a fraction of the height, which used to put it
+        // through the fact panel.
+        let measured = railBottom > 0 && readoutTop < .greatestFiniteMagnitude
+        let margin = measured && readoutTop - railBottom < 60 ? 6.0 : 10.0
+        let available = measured
+            ? readoutTop - railBottom - margin * 2
+            : Double.greatestFiniteMagnitude
+        // The instrument grows to fill whatever gap it is given: full size at 76
+        // points, down to a floor of 26 where the gap is shallow, as it is in
+        // landscape. In between it is drawn proportionally, so it always fills
+        // the gap rather than rattling around in it or spilling out.
+        let floor = 26.0, full = 76.0
+        let fit = min(1, max(0, (available - floor) / (full - floor)))
+        let spacing = 11 + 19 * fit
+        let majorTick = 9 + 11 * fit
+        let minorTick = 5 + 5 * fit
+        let hairlineTop = 3 + 7 * fit
+        let hairlineTail = 3 + 13 * fit
+        let instrument = hairlineTop + spacing + majorTick + hairlineTail
+        // Below the floor it stops reading as a vernier, so it stands down and
+        // leaves the graph paper to carry the tab on its own.
+        guard available >= floor else { return }
+        let mainY = railBottom > 0
+            ? railBottom + margin + hairlineTop
+            : size.height * (size.width > size.height ? 0.64 : 0.17)
         func scale(y: Double, pitch: Double, travel: Double, tall: Int, opacity: Double) {
             var x = wrap(travel, pitch * Double(tall)) - pitch * Double(tall)
             var index = 0
             while x < size.width + pitch * Double(tall) {
                 let isMajor = index % tall == 0
-                let height = isMajor ? 20.0 : 10.0
+                let height = isMajor ? majorTick : minorTick
                 context.fill(
                     Path(CGRect(x: x, y: y, width: isMajor ? 1.6 : 1, height: height)),
                     with: .color(style.ink.opacity(isMajor ? opacity : opacity * 0.6))
@@ -381,12 +434,18 @@ enum WorldScene {
             }
         }
         scale(y: mainY, pitch: 13, travel: phase, tall: 10, opacity: 0.5)
-        scale(y: mainY + 30, pitch: 13 * 0.9, travel: phase, tall: 10, opacity: 0.34)
+        scale(y: mainY + spacing, pitch: 13 * 0.9, travel: phase, tall: 10, opacity: 0.34)
 
-        // The hairline the scale is read against.
+        // The hairline the scale is read against. It reaches above the first
+        // scale and below the second, so it sets the instrument's full height.
         let centre = size.width / 2
         context.fill(
-            Path(CGRect(x: centre - 0.75, y: mainY - 10, width: 1.5, height: 76)),
+            Path(
+                CGRect(
+                    x: centre - 0.75, y: mainY - hairlineTop,
+                    width: 1.5, height: instrument
+                )
+            ),
             with: .color(style.accent.opacity(0.8 + speed * 0.2))
         )
     }

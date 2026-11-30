@@ -31,6 +31,11 @@ struct ShareCardView: View {
                     depth: 0.42,
                     speed: 0.5,
                     flow: 0.5,
+                    // The card has no rail or readout to measure, so the scenes
+                    // use their fallback fraction and full size, which is what
+                    // this card has always shown.
+                    railBottom: 0,
+                    readoutTop: .greatestFiniteMagnitude,
                     context: &context,
                     size: size
                 )
