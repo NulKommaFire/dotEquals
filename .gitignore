@@ -23,3 +23,7 @@ DerivedData/
 *.mobileprovision
 *.cer
 .env
+*.xcarchive
+
+# Credentials — never commit
+*.p8
