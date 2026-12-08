@@ -4,6 +4,7 @@
 //
 //  The equals sign is the only control on the screen, so it had better feel
 //  like an object. It carries the world's face, turns or leans with the drag,
+//  is pulled after the thumb on a short leash and springs home when let go,
 //  and ticks once per step of the unit you are changing.
 //
 
@@ -24,6 +25,16 @@ struct DotView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
     @State private var isDragging = false
+    /// How far the thumb is pulling the dot, after the leash has taken its share.
+    @State private var pull: CGSize = .zero
+    /// The axis the pull keeps to once the drag has picked one, matching the
+    /// model's own lock, so the dot only ever moves the way the number does.
+    @State private var pullAxis: Axis?
+
+    /// The thumb's travel at which the dot stops following and starts resisting.
+    private var leash: CGFloat { diameter * 0.25 }
+    /// The same distance the model waits before it commits to an axis.
+    private let axisLockDistance: CGFloat = 10
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 60.0, paused: scenePhase != .active)) { _ in
@@ -46,24 +57,34 @@ struct DotView: View {
                 .rotationEffect(.degrees(rotation))
 
                 // The logo itself. Whatever the world, the dot is an equals sign.
+                // It runs a little ahead of the dot, so the sign reads as the
+                // thing being pulled and the disc as what it drags along.
                 VStack(spacing: diameter / 13) {
                     bar
                     bar
                 }
+                .offset(x: pull.width * 0.35, y: pull.height * 0.35)
             }
             .frame(width: diameter, height: diameter)
         }
+        // Inside the gesture's view, so the dot moves but the space the drag
+        // is measured in does not: the pull cannot feed back into the number.
+        .offset(pull)
         .scaleEffect(isDragging ? 0.93 : 1)
         .animation(.interactiveSpring(duration: 0.25), value: isDragging)
+        .animation(pullAnimation, value: pull)
         .contentShape(Circle())
         .gesture(
             DragGesture(minimumDistance: 2)
                 .onChanged { gesture in
                     isDragging = true
+                    pull = pulled(by: gesture.translation)
                     onDrag(gesture.translation, gesture.velocity)
                 }
                 .onEnded { _ in
                     isDragging = false
+                    pull = .zero
+                    pullAxis = nil
                     onDragEnd()
                 }
         )
@@ -79,6 +100,32 @@ struct DotView: View {
         RoundedRectangle(cornerRadius: diameter / 40, style: .continuous)
             .fill(style.dotInk)
             .frame(width: diameter / 1.9, height: diameter / 7.5)
+    }
+
+    /// While held, the dot tracks the thumb closely; let go, it snaps home
+    /// with one small overshoot. Reduce Motion keeps the pull, drops the bounce.
+    private var pullAnimation: Animation {
+        if isDragging { return .interactiveSpring(response: 0.12, dampingFraction: 0.86) }
+        return reduceMotion ? .easeOut(duration: 0.2) : .spring(response: 0.38, dampingFraction: 0.55)
+    }
+
+    /// The thumb's translation through the leash: about two thirds of it at
+    /// first, then harder and harder, never past `leash`. Before
+    /// the drag has picked an axis it follows freely; after, only along it.
+    private func pulled(by translation: CGSize) -> CGSize {
+        if pullAxis == nil,
+           max(abs(translation.width), abs(translation.height)) >= axisLockDistance {
+            pullAxis = abs(translation.width) >= abs(translation.height) ? .horizontal : .vertical
+        }
+        let width = pullAxis == .vertical ? 0 : stretched(translation.width)
+        let height = pullAxis == .horizontal ? 0 : stretched(translation.height)
+        return CGSize(width: width, height: height)
+    }
+
+    private func stretched(_ distance: CGFloat) -> CGFloat {
+        let magnitude = abs(distance)
+        let resisted = leash * (1 - 1 / (magnitude * 0.7 / leash + 1))
+        return distance < 0 ? -resisted : resisted
     }
 
     /// Spinning faces keep the world's rhythm; banking faces lean into the drag.
