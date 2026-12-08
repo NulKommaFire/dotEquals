@@ -26,11 +26,12 @@ rest together, and running the drag backwards runs the world backwards. Two
 archetypes cover every world: scenes that scroll along an axis and scenes that
 zoom through depth. Reduce Motion holds them still and loses nothing else.
 
-**The dot.** While you drag, the dot is pulled after your thumb on a short
-elastic leash, along the axis the drag committed to, with the equals sign
-running slightly ahead of the disc; let go and it springs home. The pull is a
-view offset inside the gesture, so it never changes the distance the number
-reads. Reduce Motion keeps the pull and drops the bounce.
+**The dot.** While you drag, the whole dot (disc, face and equals sign as one
+piece) tilts in 3D toward your thumb and slides a little after it, on an
+elastic leash along the axis the drag committed to; let go and it springs flat.
+Both are view effects inside the gesture, so they never change the distance
+the number reads. Reduce Motion keeps the slide, leaves the dot flat and drops
+the bounce.
 
 **Conversion.** Every unit turns its own value into its dimension's base unit
 and back:

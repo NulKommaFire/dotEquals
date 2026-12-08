@@ -4,7 +4,7 @@
 //
 //  The equals sign is the only control on the screen, so it had better feel
 //  like an object. It carries the world's face, turns or leans with the drag,
-//  is pulled after the thumb on a short leash and springs home when let go,
+//  tilts toward the thumb as one piece and springs flat when let go,
 //  and ticks once per step of the unit you are changing.
 //
 
@@ -33,6 +33,10 @@ struct DotView: View {
 
     /// The thumb's travel at which the dot stops following and starts resisting.
     private var leash: CGFloat { diameter * 0.25 }
+    /// How far the dot tilts at the end of the leash, in degrees.
+    private let maxTilt: Double = 24
+    /// How far the dot slides at the end of the leash, as a share of the pull.
+    private let slide: CGFloat = 0.35
     /// The same distance the model waits before it commits to an axis.
     private let axisLockDistance: CGFloat = 10
 
@@ -57,19 +61,22 @@ struct DotView: View {
                 .rotationEffect(.degrees(rotation))
 
                 // The logo itself. Whatever the world, the dot is an equals sign.
-                // It runs a little ahead of the dot, so the sign reads as the
-                // thing being pulled and the disc as what it drags along.
                 VStack(spacing: diameter / 13) {
                     bar
                     bar
                 }
-                .offset(x: pull.width * 0.35, y: pull.height * 0.35)
             }
             .frame(width: diameter, height: diameter)
         }
-        // Inside the gesture's view, so the dot moves but the space the drag
+        // Disc, face and sign tilt and slide as one piece. Both effects sit
+        // inside the gesture's view, so the dot moves but the space the drag
         // is measured in does not: the pull cannot feed back into the number.
-        .offset(pull)
+        .rotation3DEffect(
+            .degrees(tilt),
+            axis: tiltAxis,
+            perspective: 0.6
+        )
+        .offset(x: pull.width * slide, y: pull.height * slide)
         .scaleEffect(isDragging ? 0.93 : 1)
         .animation(.interactiveSpring(duration: 0.25), value: isDragging)
         .animation(pullAnimation, value: pull)
@@ -103,10 +110,24 @@ struct DotView: View {
     }
 
     /// While held, the dot tracks the thumb closely; let go, it snaps home
-    /// with one small overshoot. Reduce Motion keeps the pull, drops the bounce.
+    /// with one small overshoot. Reduce Motion drops the bounce.
     private var pullAnimation: Animation {
         if isDragging { return .interactiveSpring(response: 0.12, dampingFraction: 0.86) }
         return reduceMotion ? .easeOut(duration: 0.2) : .spring(response: 0.38, dampingFraction: 0.55)
+    }
+
+    /// The face turns to look where the thumb is going, like a ball rolled
+    /// under it: the leading edge drops away, the trailing edge lifts.
+    /// Reduce Motion keeps the slide and leaves the dot flat.
+    private var tilt: Double {
+        guard !reduceMotion else { return 0 }
+        let reach = Double(hypot(pull.width, pull.height) / leash)
+        return min(1, reach) * maxTilt
+    }
+
+    /// At right angles to the pull. Never the zero vector, which has no direction.
+    private var tiltAxis: (x: CGFloat, y: CGFloat, z: CGFloat) {
+        pull == .zero ? (x: 0, y: 1, z: 0) : (x: -pull.height, y: pull.width, z: 0)
     }
 
     /// The thumb's translation through the leash: about two thirds of it at
