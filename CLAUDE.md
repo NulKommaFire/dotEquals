@@ -9,20 +9,32 @@ catalogue; read it first. This file holds the facts and rules around it.
 - SwiftUI app, iOS 18+, Swift 5, SwiftUI lifecycle (`dotEqualsApp.swift`).
 - Bundle ID `com.lmunck.dotEquals`, version 2.0 (build 7).
 - Repository: `NulKommaFire/dotEquals`, default branch `master`.
-- One active target: `dotEquals`. No test target, no shared scheme, no CI.
+- One active target: `dotEquals`. No test target and no shared scheme.
+- CI: `.github/workflows/build.yml` builds for the iOS Simulator (unsigned) on
+  every PR and push to `master`, and lists Swift warnings. It does not run the app.
 - The 2020 WatchKit folders are kept for reference and are not built (README,
   "Not in this version").
 
 ## Status
 
-2.0 is a full rewrite of the 2020 app (PR #1, merged), followed by a layout
-pass. Whether 2.0 is on the App Store is not recorded here. Record it in this
-section when it ships.
+App Store ID `1497032384`, seller Anders Munck, copyright NulKommaFire.
+The live version is **1.01** (18 March 2020, after 1.0 on 4 March 2020): iOS
+13.2+, with the Apple Watch app.
+
+**2.0 has not been released.** It is a full rewrite of the 2020 app (PR #1,
+merged 2026-11-29), followed by a layout pass. Checked against the public
+listing on 2026-12-08. The public listing cannot show an unreleased version
+record, so whether a 2.0 record exists in App Store Connect is not known here.
+
+Shipping 2.0 as an update **removes the watch app** from every 1.01 user and
+raises the minimum to iOS 18. Both are the owner's call before submitting.
+Update this section when 2.0 ships.
 
 ## Verify a change
 
-- **No Xcode on Linux.** A cloud session cannot build or run this app, and
-  there is no CI to do it. Say so plainly and ask the owner to build.
+- **No Xcode on Linux.** A cloud session cannot build or run this app. Push to
+  a PR and read the Build check before calling a change done. CI does not
+  replace running the app: say so, and ask the owner to try it on a device.
 - `ConversionChecks.run()` runs on every debug launch and prints its results:
   64 known conversions, a round trip for every unit, and dimension integrity.
   Any change to `Data/unitData.json`, `Data/categoryData.json` or
